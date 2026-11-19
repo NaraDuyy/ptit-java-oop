@@ -1,0 +1,36 @@
+package J02012;
+
+import java.util.Scanner;
+
+public class Main {
+    static String joinArray(int[] a, int end) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i <= end; i++) {
+            if (i > 0) {
+                sb.append(' ');
+            }
+            sb.append(a[i]);
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+        System.out.println("Buoc 0: " + a[0]);
+        for (int i = 1; i < n; i++) {
+            int key = a[i];
+            int j = i - 1;
+            while (j >= 0 && a[j] > key) {
+                a[j + 1] = a[j];
+                j--;
+            }
+            a[j + 1] = key;
+            System.out.println("Buoc " + i + ": " + joinArray(a, i));
+        }
+    }
+}

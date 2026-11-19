@@ -1,0 +1,150 @@
+package J06005;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class KhachHang06005 {
+    private String maKhachHang;
+    private String tenKhachHang;
+    private String gioiTinh;
+    private String ngaySinh;
+    private String diaChi;
+
+    public KhachHang06005(String maKhachHang, String tenKhachHang, String gioiTinh, String ngaySinh, String diaChi) {
+        this.maKhachHang = maKhachHang;
+        this.tenKhachHang = tenKhachHang;
+        this.gioiTinh = gioiTinh;
+        this.ngaySinh = ngaySinh;
+        this.diaChi = diaChi;
+    }
+
+    public String getMaKhachHang() {
+        return maKhachHang;
+    }
+
+    public String getTenKhachHang() {
+        return tenKhachHang;
+    }
+
+    public String getGioiTinh() {
+        return gioiTinh;
+    }
+
+    public String getNgaySinh() {
+        return ngaySinh;
+    }
+
+    public String getDiaChi() {
+        return diaChi;
+    }
+}
+
+class MatHang06005 {
+    private String maMatHang;
+    private String tenMatHang;
+    private String donViTinh;
+    private long giaMua;
+    private long giaBan;
+
+    public MatHang06005(String maMatHang, String tenMatHang, String donViTinh, long giaMua, long giaBan) {
+        this.maMatHang = maMatHang;
+        this.tenMatHang = tenMatHang;
+        this.donViTinh = donViTinh;
+        this.giaMua = giaMua;
+        this.giaBan = giaBan;
+    }
+
+    public String getMaMatHang() {
+        return maMatHang;
+    }
+
+    public String getTenMatHang() {
+        return tenMatHang;
+    }
+
+    public String getDonViTinh() {
+        return donViTinh;
+    }
+
+    public long getGiaMua() {
+        return giaMua;
+    }
+
+    public long getGiaBan() {
+        return giaBan;
+    }
+}
+
+class HoaDon06005 {
+    private String maHoaDon;
+    private KhachHang06005 khachHang;
+    private MatHang06005 matHang;
+    private long soLuong;
+
+    public HoaDon06005(String maHoaDon, KhachHang06005 khachHang, MatHang06005 matHang, long soLuong) {
+        this.maHoaDon = maHoaDon;
+        this.khachHang = khachHang;
+        this.matHang = matHang;
+        this.soLuong = soLuong;
+    }
+
+    public String getMaHoaDon() {
+        return maHoaDon;
+    }
+
+    public KhachHang06005 getKhachHang() {
+        return khachHang;
+    }
+
+    public MatHang06005 getMatHang() {
+        return matHang;
+    }
+
+    public long getSoLuong() {
+        return soLuong;
+    }
+
+    public long getThanhTien() {
+        return soLuong * matHang.getGiaBan();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Integer.parseInt(sc.nextLine().trim());
+        List<KhachHang06005> dsKhachHang = new ArrayList<>();
+        for (int i = 1; i <= n; i++) {
+            String ten = sc.nextLine().trim();
+            String gioiTinh = sc.nextLine().trim();
+            String ngaySinh = sc.nextLine().trim();
+            String diaChi = sc.nextLine().trim();
+            dsKhachHang.add(new KhachHang06005(String.format("KH%03d", i), ten, gioiTinh, ngaySinh, diaChi));
+        }
+        int m = Integer.parseInt(sc.nextLine().trim());
+        List<MatHang06005> dsMatHang = new ArrayList<>();
+        for (int i = 1; i <= m; i++) {
+            String ten = sc.nextLine().trim();
+            String donVi = sc.nextLine().trim();
+            long giaMua = Long.parseLong(sc.nextLine().trim());
+            long giaBan = Long.parseLong(sc.nextLine().trim());
+            dsMatHang.add(new MatHang06005(String.format("MH%03d", i), ten, donVi, giaMua, giaBan));
+        }
+        int k = Integer.parseInt(sc.nextLine().trim());
+        List<HoaDon06005> dsHoaDon = new ArrayList<>();
+        for (int i = 1; i <= k; i++) {
+            String[] parts = sc.nextLine().trim().split("\\s+");
+            KhachHang06005 kh = dsKhachHang.get(Integer.parseInt(parts[0].substring(2)) - 1);
+            MatHang06005 mh = dsMatHang.get(Integer.parseInt(parts[1].substring(2)) - 1);
+            long soLuong = Long.parseLong(parts[2]);
+            dsHoaDon.add(new HoaDon06005(String.format("HD%03d", i), kh, mh, soLuong));
+        }
+        for (HoaDon06005 hd : dsHoaDon) {
+            KhachHang06005 kh = hd.getKhachHang();
+            MatHang06005 mh = hd.getMatHang();
+            System.out.println(hd.getMaHoaDon() + " " + kh.getTenKhachHang() + " " + kh.getDiaChi() + " "
+                    + mh.getTenMatHang() + " " + mh.getDonViTinh() + " " + mh.getGiaMua() + " " + mh.getGiaBan() + " "
+                    + hd.getSoLuong() + " " + hd.getThanhTien());
+        }
+    }
+}
