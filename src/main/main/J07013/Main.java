@@ -17,6 +17,7 @@ public class Main {
 }
 
 class SinhVien implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private String ma;
     private String ten;
     private String lop;

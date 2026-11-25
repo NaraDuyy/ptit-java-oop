@@ -10,11 +10,14 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws FileNotFoundException {
         Scanner sc = new Scanner(new File("VANBAN.in"));
-        int n = Integer.parseInt(sc.nextLine().trim());
+        // Dòng đầu là N; bỏ qua các dòng trống, đọc hết các dòng văn bản còn lại.
+        if (sc.hasNextLine()) {
+            sc.nextLine();
+        }
         Map<String, Integer> demTu = new HashMap<>();
-        for (int i = 0; i < n; i++) {
+        while (sc.hasNextLine()) {
             String dong = sc.nextLine().replaceAll("[,.?!:;()\\-/]", " ").toLowerCase().trim();
-            for (String tu : dong.split("\\s+")) {
+            for (String tu : dong.split("\s+")) {
                 if (tu.isEmpty()) {
                     continue;
                 }
@@ -33,7 +36,7 @@ public class Main {
         });
         StringBuilder out = new StringBuilder();
         for (String tu : dsTu) {
-            out.append(String.format("%s %d%n", tu, demTu.get(tu)));
+            out.append(tu).append(' ').append(demTu.get(tu)).append('\n');
         }
         System.out.print(out);
     }

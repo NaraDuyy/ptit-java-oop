@@ -1,38 +1,41 @@
 package J07015;
 
+import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.TreeMap;
 
 public class Main {
+    static final int MAX = 10000;
+
     public static void main(String[] args) throws IOException, ClassNotFoundException {
         ArrayList<Integer> list;
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("SONGUYEN.in"))) {
+        try (ObjectInputStream ois = new ObjectInputStream(
+                new BufferedInputStream(new FileInputStream("SONGUYEN.in")))) {
             list = (ArrayList<Integer>) ois.readObject();
         }
-        TreeMap<Integer, Integer> count = new TreeMap<>();
+        boolean[] composite = new boolean[MAX];
+        composite[0] = composite[1] = true;
+        for (int i = 2; (long) i * i < MAX; i++) {
+            if (!composite[i]) {
+                for (int j = i * i; j < MAX; j += i) {
+                    composite[j] = true;
+                }
+            }
+        }
+        int[] count = new int[MAX];
         for (int x : list) {
-            if (isPrime(x)) {
-                count.merge(x, 1, Integer::sum);
+            if (x >= 0 && x < MAX && !composite[x]) {
+                count[x]++;
             }
         }
-        for (Map.Entry<Integer, Integer> e : count.entrySet()) {
-            System.out.println(e.getKey() + " " + e.getValue());
-        }
-    }
-
-    static boolean isPrime(int n) {
-        if (n < 2) {
-            return false;
-        }
-        for (int i = 2; (long) i * i <= n; i++) {
-            if (n % i == 0) {
-                return false;
+        StringBuilder sb = new StringBuilder();
+        for (int p = 0; p < MAX; p++) {
+            if (count[p] > 0) {
+                sb.append(p).append(' ').append(count[p]).append('\n');
             }
         }
-        return true;
+        System.out.print(sb);
     }
 }

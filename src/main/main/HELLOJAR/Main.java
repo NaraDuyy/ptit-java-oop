@@ -106,6 +106,13 @@ class Invoice {
 }
 
 class InvoiceView {
+    static String formatTien(double t) {
+        if (t == Math.floor(t) && Math.abs(t) < 1e15) {
+            return String.format("%.1f", t);
+        }
+        return java.math.BigDecimal.valueOf(t).toPlainString();
+    }
+
     public static void show(Invoice invoice) {
         Student st = invoice.getStudent();
         System.out.println("Mã sinh viên: " + st.getId());
@@ -114,7 +121,7 @@ class InvoiceView {
         for (Subject s : st.getSubjects()) {
             System.out.println(s.getName());
         }
-        System.out.println("Học phí phải nộp là: " + invoice.getTotal());
+        System.out.println("Học phí phải nộp là: " + formatTien(invoice.getTotal()));
         System.out.println("Theo QĐ: " + invoice.getRule().getId());
     }
 }

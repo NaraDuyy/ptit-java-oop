@@ -1,35 +1,38 @@
 package J08027;
 
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String s = "";
-        if (sc.hasNextLine()) {
-            s = sc.nextLine();
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String s = br.readLine();
+        if (s == null) {
+            s = "";
         }
-        StringBuilder sb = new StringBuilder();
-        int pos = 0;
-        for (char c : s.toCharArray()) {
+        StringBuilder left = new StringBuilder();
+        StringBuilder right = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
             if (c == '<') {
-                if (pos > 0) {
-                    pos--;
+                if (left.length() > 0) {
+                    right.append(left.charAt(left.length() - 1));
+                    left.setLength(left.length() - 1);
                 }
             } else if (c == '>') {
-                if (pos < sb.length()) {
-                    pos++;
+                if (right.length() > 0) {
+                    left.append(right.charAt(right.length() - 1));
+                    right.setLength(right.length() - 1);
                 }
             } else if (c == '-') {
-                if (pos > 0) {
-                    sb.deleteCharAt(pos - 1);
-                    pos--;
+                if (left.length() > 0) {
+                    left.setLength(left.length() - 1);
                 }
             } else if (c != '\r') {
-                sb.insert(pos, c);
-                pos++;
+                left.append(c);
             }
         }
-        System.out.println(sb);
+        System.out.println(left.append(right.reverse()));
     }
 }

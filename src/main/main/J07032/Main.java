@@ -1,17 +1,17 @@
 package J07032;
 
+import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
 
 public class Main {
+    static final int LIMIT = 1000000;
+
     @SuppressWarnings("unchecked")
     static ArrayList<Integer> docFile(String ten) throws IOException, ClassNotFoundException {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ten))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(ten)))) {
             return (ArrayList<Integer>) ois.readObject();
         }
     }
@@ -19,25 +19,27 @@ public class Main {
     public static void main(String[] args) throws IOException, ClassNotFoundException {
         ArrayList<Integer> a = docFile("DATA1.in");
         ArrayList<Integer> b = docFile("DATA2.in");
-        TreeMap<Integer, Integer> demA = new TreeMap<>();
+        int[] demA = new int[LIMIT + 1];
+        int[] demB = new int[LIMIT + 1];
         for (int x : a) {
-            demA.merge(x, 1, Integer::sum);
-        }
-        Map<Integer, Integer> demB = new HashMap<>();
-        for (int x : b) {
-            demB.merge(x, 1, Integer::sum);
-        }
-        int soLuong = 0;
-        for (Map.Entry<Integer, Integer> e : demA.entrySet()) {
-            if (soLuong == 10) {
-                break;
+            if (x >= 0 && x <= LIMIT) {
+                demA[x]++;
             }
-            int x = e.getKey();
-            if (demB.containsKey(x) && thoaMan(x)) {
-                System.out.println(x + " " + (e.getValue() + demB.get(x)));
+        }
+        for (int x : b) {
+            if (x >= 0 && x <= LIMIT) {
+                demB[x]++;
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        int soLuong = 0;
+        for (int x = 0; x <= LIMIT && soLuong < 10; x++) {
+            if (demA[x] > 0 && demB[x] > 0 && thoaMan(x)) {
+                sb.append(x).append(' ').append(demA[x] + demB[x]).append('\n');
                 soLuong++;
             }
         }
+        System.out.print(sb);
     }
 
     static boolean thoaMan(int x) {

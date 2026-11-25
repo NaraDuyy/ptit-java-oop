@@ -1,47 +1,47 @@
 package J07016;
 
+import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.TreeMap;
 
 public class Main {
+    static final int MAX = 10000;
+    static boolean[] composite = new boolean[MAX];
+
     public static void main(String[] args) throws IOException, ClassNotFoundException {
-        TreeMap<Integer, Integer> c1 = demSoNguyenTo("DATA1.in");
-        TreeMap<Integer, Integer> c2 = demSoNguyenTo("DATA2.in");
-        for (Map.Entry<Integer, Integer> e : c1.entrySet()) {
-            int p = e.getKey();
-            if (c2.containsKey(p)) {
-                System.out.println(p + " " + e.getValue() + " " + c2.get(p));
+        composite[0] = composite[1] = true;
+        for (int i = 2; (long) i * i < MAX; i++) {
+            if (!composite[i]) {
+                for (int j = i * i; j < MAX; j += i) {
+                    composite[j] = true;
+                }
             }
         }
+        int[] c1 = demSoNguyenTo("DATA1.in");
+        int[] c2 = demSoNguyenTo("DATA2.in");
+        StringBuilder sb = new StringBuilder();
+        for (int p = 0; p < MAX; p++) {
+            if (c1[p] > 0 && c2[p] > 0) {
+                sb.append(p).append(' ').append(c1[p]).append(' ').append(c2[p]).append('\n');
+            }
+        }
+        System.out.print(sb);
     }
 
-    static TreeMap<Integer, Integer> demSoNguyenTo(String fileName) throws IOException, ClassNotFoundException {
+    static int[] demSoNguyenTo(String fileName) throws IOException, ClassNotFoundException {
         ArrayList<Integer> list;
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fileName))) {
+        try (ObjectInputStream ois = new ObjectInputStream(
+                new BufferedInputStream(new FileInputStream(fileName)))) {
             list = (ArrayList<Integer>) ois.readObject();
         }
-        TreeMap<Integer, Integer> count = new TreeMap<>();
+        int[] count = new int[MAX];
         for (int x : list) {
-            if (isPrime(x)) {
-                count.merge(x, 1, Integer::sum);
+            if (x >= 0 && x < MAX && !composite[x]) {
+                count[x]++;
             }
         }
         return count;
-    }
-
-    static boolean isPrime(int n) {
-        if (n < 2) {
-            return false;
-        }
-        for (int i = 2; (long) i * i <= n; i++) {
-            if (n % i == 0) {
-                return false;
-            }
-        }
-        return true;
     }
 }
