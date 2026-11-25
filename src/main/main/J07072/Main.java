@@ -42,7 +42,11 @@ class HoTen {
         }
         this.ho = tu[0];
         this.ten = tu[tu.length - 1];
-        this.dem = tu.length > 2 ? String.join(" ", Arrays.copyOfRange(tu, 1, tu.length - 1)) : "";
+        if (tu.length > 2) {
+            this.dem = String.join(" ", Arrays.copyOfRange(tu, 1, tu.length - 1));
+        } else {
+            this.dem = "";
+        }
         this.day = String.join(" ", tu);
     }
 

@@ -26,8 +26,17 @@ public class Main {
                 }
             }
             int n = tokens.length;
-            boolean ok = (n % 2 == 0) ? evens > odds : odds > evens;
-            System.out.println(ok ? "YES" : "NO");
+            boolean ok;
+            if (n % 2 == 0) {
+                ok = evens > odds;
+            } else {
+                ok = odds > evens;
+            }
+            if (ok) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

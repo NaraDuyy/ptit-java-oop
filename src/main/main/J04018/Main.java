@@ -29,7 +29,13 @@ class Complex {
 
     @Override
     public String toString() {
-        return re + (im < 0 ? " - " : " + ") + Math.abs(im) + "i";
+        String dau;
+        if (im < 0) {
+            dau = " - ";
+        } else {
+            dau = " + ";
+        }
+        return re + dau + Math.abs(im) + "i";
     }
 }
 

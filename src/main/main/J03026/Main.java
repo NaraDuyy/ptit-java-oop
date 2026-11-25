@@ -21,7 +21,11 @@ public class Main {
             String a = sc.next();
             String b = sc.next();
             int ans = Math.max(longestMissing(a, b), longestMissing(b, a));
-            System.out.println(ans == 0 ? -1 : ans);
+            if (ans == 0) {
+                System.out.println(-1);
+            } else {
+                System.out.println(ans);
+            }
         }
     }
 }

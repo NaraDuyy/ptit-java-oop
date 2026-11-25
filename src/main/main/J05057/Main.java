@@ -71,7 +71,12 @@ public class Main {
             ds[i] = new ThiSinh05057(ma, ten, uuTien, 2 * toan + ly + hoa);
         }
         for (ThiSinh05057 ts : ds) {
-            String trangThai = ts.getDiemXetTuyen() >= DIEM_CHUAN ? "TRUNG TUYEN" : "TRUOT";
+            String trangThai;
+            if (ts.getDiemXetTuyen() >= DIEM_CHUAN) {
+                trangThai = "TRUNG TUYEN";
+            } else {
+                trangThai = "TRUOT";
+            }
             System.out.println(String.format("%s %s %s %s %s", ts.getMa(), ts.getTen(),
                     ThiSinh05057.dinhDang(ts.getUuTien()), ThiSinh05057.dinhDang(ts.getTongDiem()), trangThai));
         }

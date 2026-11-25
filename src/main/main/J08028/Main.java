@@ -23,10 +23,20 @@ public class Main {
         int top = 0;
         long best = 0;
         for (int i = 0; i <= n; i++) {
-            long cur = i == n ? -1 : h[i];
+            long cur;
+            if (i == n) {
+                cur = -1;
+            } else {
+                cur = h[i];
+            }
             while (top > 0 && h[stack[top - 1]] >= cur) {
                 long height = h[stack[--top]];
-                int left = top == 0 ? -1 : stack[top - 1];
+                int left;
+                if (top == 0) {
+                    left = -1;
+                } else {
+                    left = stack[top - 1];
+                }
                 long width = i - left - 1;
                 best = Math.max(best, height * width);
             }

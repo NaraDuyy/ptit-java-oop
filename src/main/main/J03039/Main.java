@@ -10,7 +10,11 @@ public class Main {
             BigInteger a = new BigInteger(sc.next());
             BigInteger b = new BigInteger(sc.next());
             boolean ok = a.mod(b).signum() == 0 || b.mod(a).signum() == 0;
-            System.out.println(ok ? "YES" : "NO");
+            if (ok) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

@@ -55,7 +55,10 @@ public class Main {
         }
         for (SinhVien05074 sv : ds) {
             int d = diem.get(sv.getMa());
-            String ghiChu = d == 0 ? " KDDK" : "";
+            String ghiChu = "";
+            if (d == 0) {
+                ghiChu = " KDDK";
+            }
             System.out.println(sv.getMa() + " " + sv.getTen() + " " + sv.getLop() + " " + d + ghiChu);
         }
     }

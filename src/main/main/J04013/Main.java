@@ -16,7 +16,12 @@ public class Main {
         BigDecimal diemUuTien = diemUuTien(maThiSinh);
         BigDecimal tongDiem = diemToan.multiply(BigDecimal.valueOf(2)).add(diemLy).add(diemHoa);
         BigDecimal tongCoUuTien = tongDiem.add(diemUuTien);
-        String trangThai = tongCoUuTien.compareTo(DIEM_CHUAN) >= 0 ? "TRUNG TUYEN" : "TRUOT";
+        String trangThai;
+        if (tongCoUuTien.compareTo(DIEM_CHUAN) >= 0) {
+            trangThai = "TRUNG TUYEN";
+        } else {
+            trangThai = "TRUOT";
+        }
         System.out.println(maThiSinh + " " + hoTen + " " + format(diemUuTien) + " " + format(tongDiem) + " " + trangThai);
     }
 

@@ -20,12 +20,20 @@ public class Main {
                 while (!st.isEmpty() && a[st.peek()] <= a[i]) {
                     st.pop();
                 }
-                b[i] = st.isEmpty() ? i + 1 : i - st.peek();
+                if (st.isEmpty()) {
+                    b[i] = i + 1;
+                } else {
+                    b[i] = i - st.peek();
+                }
                 st.push(i);
             }
             for (int i = 0; i < n; i++) {
                 out.append(b[i]);
-                out.append(i + 1 < n ? " " : "\n");
+                if (i + 1 < n) {
+                    out.append(" ");
+                } else {
+                    out.append("\n");
+                }
             }
         }
         System.out.print(out);

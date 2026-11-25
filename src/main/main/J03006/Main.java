@@ -27,7 +27,11 @@ public class Main {
         int t = sc.nextInt();
         for (int i = 0; i < t; i++) {
             String s = sc.next();
-            System.out.println(SoDep03006.laSoDep(s) ? "YES" : "NO");
+            if (SoDep03006.laSoDep(s)) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

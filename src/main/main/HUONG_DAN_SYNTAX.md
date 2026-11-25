@@ -1,39 +1,61 @@
-# Hướng dẫn cú pháp và cách làm thống nhất các bài PTIT Java
+# Chuẩn hóa cú pháp và cách làm các bài PTIT Java (INT1332)
 
-Tài liệu tổng hợp cách viết code thuần Java (không thư viện ngoài) cho các bài PTIT (J01..J08, JKT, TN, CHELLO...) trong thư mục `OOP/src/main/java`. Mẫu lấy từ các file thật như `org/example/J04006.java`, `J07010/Main.java`, `org/example/J05005.java`, `J07001/Main.java`.
+Tài liệu gom toàn bộ quy ước của 293 bài thành bảng, mỗi mục có ví dụ. Mọi bài đều nằm ở `src/main/main/<Mã>/Main.java` kèm `DE_BAI.md`.
+
+## Mục lục
+
+1. Cấu trúc thư mục và file
+2. Quy ước đặt tên
+3. Đọc input
+4. Khai báo lớp
+5. Chuẩn hóa dữ liệu (tên, ngày, mã, số)
+6. Định dạng output
+7. Sắp xếp
+8. Cấu trúc dữ liệu
+9. Số học và số lớn
+10. Lỗi hay gặp
+11. Danh mục các bài
+12. Bài chưa chắc chắn
 
 ---
 
-## 1. Cấu trúc file và package
+## 1. Cấu trúc thư mục và file
 
-| Loại bài | Vị trí file | Package | Đọc input |
-|---|---|---|---|
-| Bài stdin (J01..J06, J08, JKT, TN) | `org/example/<Mã>.java` | `package org.example;` | `Scanner(System.in)` |
-| Bài đọc file (J07xxx, J06009, HELLOFILE) | `<Mã>/Main.java` | `package <Mã>;` | `Scanner(new File("X.in"))` hoặc `ObjectInputStream` |
-| Bài có `main` cố định do chấm gắn sẵn (J07045) | `J07045/LoaiPhong.java` | `package J07045;` | chỉ viết lớp, không viết `main` |
+| Thành phần | Quy ước | Ví dụ |
+|---|---|---|
+| Thư mục bài | một bài một thư mục, tên là mã bài | `J05005/` |
+| File lời giải | luôn là `Main.java` | `J05005/Main.java` |
+| File đề | `DE_BAI.md` cùng thư mục | `J05005/DE_BAI.md` |
+| Package | trùng tên thư mục | `package J05005;` |
+| Lớp chạy | `public class Main`, chứa `main` | `public class Main { ... }` |
+| Lớp phụ | cùng file, đặt trên `Main`, không có `public` | `class SinhVien05005 { ... }` |
+| Nơi làm bài mới | `src/main/java/main/Main.java` | `package main;` |
+| Nộp lên PTIT | bỏ dòng `package`, giữ `public class Main` | xem ví dụ dưới |
+| Comment | không viết comment trong code | |
 
-Quy ước:
+Cây thư mục:
 
-- Lớp `public` duy nhất trùng tên file (`J04006` hoặc `Main`). Trên PTIT khi nộp, bài `Main.java` dùng `public class Main`, và thường bỏ dòng `package`.
-- Lớp phụ khai báo ngay trên lớp public, cùng file, không có `public`.
-- Tất cả bài `org/example` biên dịch chung một package nên tên lớp phụ không được trùng nhau. Vì vậy dùng hậu tố mã bài: `SinhVien05005`, `NhanVien05006`, `PhanSo04014`, `Point08`, `HoaDon06005`. Các bài cũ (J04001, J04003, J04005, J04006) dùng tên trần `Point`, `PhanSo`, `ThiSinh`, `SinhVien`, nên bài mới phải tránh các tên đó.
-- Cách khác để tránh trùng: lớp phụ là `static` lồng trong lớp public (J04016, J04017, J04019 dùng `Matrix`, `Point`, `Triangle` kiểu này).
-- Bài thư mục `J07xxx/` mỗi thư mục một package riêng nên đặt tên `SinhVien`, `MonHoc` tự do.
-- Không để lại file `.class` trong repo; biên dịch ra thư mục tạm: `javac -d /tmp/out <file>.java`.
-- Không viết comment trong code (quy ước của repo).
+```text
+src/main/
+  java/main/Main.java          chỗ làm bài mới
+  main/
+    HUONG_DAN_SYNTAX.md        tài liệu này
+    J01002/Main.java + DE_BAI.md
+    J05005/Main.java + DE_BAI.md
+    J07010/Main.java + DE_BAI.md
+```
 
-Khung bài stdin chuẩn:
+Khung bài chuẩn, ví dụ `J01002/Main.java`:
 
 ```java
-package org.example;
-
+package J01002;
 import java.util.Scanner;
 
-public class J01002 {
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int t = sc.nextInt();
-        while (t-- > 0) {
+        for (int i = 0; i < t; i++) {
             long n = sc.nextLong();
             System.out.println(n * (n + 1) / 2);
         }
@@ -41,60 +63,80 @@ public class J01002 {
 }
 ```
 
-Khung bài đọc file chuẩn (từ `J07001/Main.java`):
+Khi nộp lên PTIT chỉ cần xóa dòng `package J01002;`.
 
-```java
-package J07001;
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) throws FileNotFoundException {
-        Scanner sc = new Scanner(new File("DATA.in"));
-        while (sc.hasNextLine()) {
-            System.out.println(sc.nextLine());
-        }
-        sc.close();
-    }
-}
-```
+Bài có `main` do chấm gắn sẵn (J07045, J04017, J04019..J04022, J05063, J07009, J07014, J07017): giữ nguyên `main` của đề, chỉ viết các lớp để `main` chạy được.
 
 ---
 
-## 2. Mẫu đọc input
+## 2. Quy ước đặt tên
 
-### 2.1 Scanner cơ bản
+| Đối tượng | Quy ước | Ví dụ |
+|---|---|---|
+| Lớp phụ | tên nghiệp vụ + mã bài, để không trùng khi copy sang nơi khác | `SinhVien05005`, `PhanSo04014`, `KhachHang05016` |
+| Lớp phụ khi đề bắt buộc tên | giữ đúng tên đề | `Matrix`, `IntSet`, `WordSet`, `DaThuc`, `Rectange` |
+| Field | camelCase, `private` | `maSV`, `hoTen`, `ngaySinh` |
+| Getter / setter | `getX` / `setX` | `getGpa()`, `setGpa(double gpa)` |
+| Phương thức | camelCase, động từ tiếng Việt không dấu | `chuanHoaTen`, `cong`, `nhan` |
+| Biến cục bộ | ngắn, rõ nghĩa | `sc`, `n`, `t`, `ds` |
+| Danh sách | `ds` hoặc `list` | `ArrayList<SinhVien05005> ds` |
+| File input | đúng hoa thường như đề | `DATA.in`, `SV.in`, `MONHOC.in` |
 
-| Nhu cầu | Cách viết |
-|---|---|
-| Số nguyên | `sc.nextInt()`, số lớn dùng `sc.nextLong()` |
-| Số thực | `sc.nextDouble()` |
-| Một từ | `sc.next()` |
-| Cả dòng | `sc.nextLine()` |
-| Số rất lớn, dài tới 18 chữ số hoặc cần xét từng chữ số | đọc `String` bằng `sc.next()` (J01010, J01016, J01017, J01024, J03006) |
-| Số vượt long | `new BigInteger(sc.next())` |
+---
 
-### 2.2 Lỗi kinh điển: trộn nextInt và nextLine
+## 3. Đọc input
 
-`nextInt()` để lại ký tự xuống dòng, `nextLine()` kế tiếp đọc ra chuỗi rỗng. Cách tránh dùng thống nhất:
+| Tình huống | Cách viết | Ví dụ |
+|---|---|---|
+| Bài thường (stdin) | `Scanner sc = new Scanner(System.in);` | `int n = sc.nextInt();` |
+| Số nguyên | `nextInt()`, lớn hơn dùng `nextLong()` | `long n = sc.nextLong();` |
+| Số thực | `nextDouble()` | `double x = sc.nextDouble();` |
+| Một từ | `next()` | `String ma = sc.next();` |
+| Cả dòng (có dấu cách) | `nextLine()` | `String ten = sc.nextLine();` |
+| Số rất dài, xét từng chữ số | đọc `String` | `String s = sc.next();` |
+| Vượt `long` | `BigInteger` | `new BigInteger(sc.next())` |
+| Nhiều test, số test cho trước | `while (t-- > 0)` | `int t = sc.nextInt(); while (t-- > 0) { ... }` |
+| Cần in `Test i:` | `for (int i = 1; i <= t; i++)` | `System.out.println("Test " + i + ":");` |
+| Không cho số lượng | `hasNext*` | `while (sc.hasNext()) { String w = sc.next(); }` |
+| Dừng bằng từ khóa | `break` | `if (line.equals("END")) break;` |
+| Đọc file text | `new Scanner(new File(...))` | `new Scanner(new File("SV.in"))` |
+| Đọc file nhị phân | `ObjectInputStream` | xem dưới |
+| Dữ liệu cực lớn (N tới 1e7) | `DataInputStream` / `BufferedReader` | J02035 |
+| Có dòng trống xen kẽ | hàm đọc dòng không rỗng | J04007, J05009, J05034 |
+
+Trộn `nextInt()` với `nextLine()` là lỗi kinh điển vì `nextInt()` để lại ký tự xuống dòng. Mẫu thống nhất khi đề có họ tên:
 
 ```java
 int n = Integer.parseInt(sc.nextLine().trim());
 for (int i = 1; i <= n; i++) {
     String hoTen = sc.nextLine().trim();
     String lop = sc.nextLine().trim();
-    String ngaySinh = sc.nextLine().trim();
     double gpa = Double.parseDouble(sc.nextLine().trim());
 }
 ```
 
-Đây là mẫu của `J07010/Main.java`. Quy tắc: nếu đề có dữ liệu dạng dòng (họ tên có dấu cách) thì đọc mọi thứ bằng `nextLine()` rồi `parse`. Nếu bắt buộc dùng `nextInt()` trước, thêm một `sc.nextLine();` để nuốt dòng thừa.
+Bắt buộc dùng `nextInt()` trước `nextLine()` thì thêm một `sc.nextLine();` để nuốt dòng thừa.
 
-### 2.3 Bỏ qua dòng trống
+Đọc file text (`main` phải `throws FileNotFoundException`), ví dụ `J07001/Main.java`:
 
-Một số đề có dòng trống xen kẽ (J04007, J05009, J05034). Dùng hàm đọc dòng không rỗng:
+```java
+Scanner sc = new Scanner(new File("DATA.in"));
+while (sc.hasNextLine()) {
+    System.out.println(sc.nextLine());
+}
+sc.close();
+```
+
+Đọc file nhị phân serialize (J07005, J07006, J07012, J07015, J07016, J07023, J07029..J07032, J07040..J07042, J07085), `main` phải `throws IOException, ClassNotFoundException`:
+
+```java
+ObjectInputStream in = new ObjectInputStream(new FileInputStream("DATA.in"));
+@SuppressWarnings("unchecked")
+ArrayList<Integer> a = (ArrayList<Integer>) in.readObject();
+in.close();
+```
+
+Hàm đọc dòng bỏ qua dòng trống:
 
 ```java
 static String docDong(Scanner sc) {
@@ -104,77 +146,48 @@ static String docDong(Scanner sc) {
 }
 ```
 
-### 2.4 Đọc đến hết dữ liệu
-
-```java
-while (sc.hasNext())     { String w = sc.next(); }
-while (sc.hasNextInt())  { int x = sc.nextInt(); }
-while (sc.hasNextLine()) { String line = sc.nextLine(); }
-```
-
-Dùng cho bài không cho số lượng test (J03036, J05021, J07004, J07007). Bài dừng bằng từ khóa: `if (line.equals("END")) break;` (J07021).
-
-### 2.5 Nhiều test
-
-```java
-int t = sc.nextInt();
-while (t-- > 0) { ... }
-```
-
-Hoặc `for (int i = 1; i <= t; i++)` khi cần in `Test i:` (J01008, J02007).
-
-### 2.6 Input lớn
-
-Với N tới 1e7 (J02035) `Scanner` quá chậm; dùng `DataInputStream` đọc byte tự viết (lớp `FastReader02035`) hoặc `BufferedReader`. Với bài thường (N nhỏ) cứ dùng `Scanner`.
-
-### 2.7 Đọc file text
-
-```java
-Scanner sc = new Scanner(new File("SV.in"));   // phải khai báo: throws FileNotFoundException
-```
-
-Tên file đúng chữ hoa chữ thường như đề (`DATA.in`, `SINHVIEN.in`, `MONHOC.in`...). File nằm ở thư mục làm việc hiện hành. HELLOFILE đọc `Hello.txt` theo cách tương tự.
-
-### 2.8 Đọc file nhị phân (serialize)
-
-Các bài J07005, J07006, J07012, J07015, J07016, J07023, J07029..J07032, J07040..J07042, J07085:
-
-```java
-ObjectInputStream in = new ObjectInputStream(new FileInputStream("DATA.in"));
-@SuppressWarnings("unchecked")
-ArrayList<Integer> a = (ArrayList<Integer>) in.readObject();
-in.close();
-```
-
-Hàm `main` phải `throws IOException, ClassNotFoundException`. Với J07005 dữ liệu là chuỗi `int` big-endian nên dùng `DataInputStream.readInt()` lặp đến `EOFException`. Lớp tự định nghĩa (J07013 `SinhVien`, J07041 `Pair`) phải `implements Serializable` và đúng package mà đề yêu cầu.
-
 ---
 
-## 3. Mẫu khai báo lớp
+## 4. Khai báo lớp
 
-Khung lớp đối tượng, lấy từ `J07010/Main.java` và `J05005.java`:
+| Thành phần | Quy ước | Ví dụ |
+|---|---|---|
+| Field | `private` | `private double gpa;` |
+| Constructor rỗng | gán giá trị mặc định | `this.hoTen = "";` |
+| Constructor đủ tham số | khi đề có đủ dữ liệu một lần | `new SinhVien(i, hoTen, lop, ngaySinh, gpa)` |
+| Getter / setter | cho field cần truy cập | `public String getHoTen() { return hoTen; }` |
+| In đối tượng | ghi đè `toString()`, rồi `System.out.println(obj)` | bên dưới |
+| Mã tự sinh | `String.format` theo chỉ số | `String.format("B20DCCN%03d", i)` |
+| Hàm tiện ích | `static` trong lớp | `SinhVien05005.chuanHoaTen(s)` |
+| Generic chặn kiểu | `<K extends Number, V extends Number>` | `Pair<K, V>`, dùng `intValue()` (J04020, J07017) |
+| Sắp xếp mặc định | `implements Comparable<T>` | J07034, J07037, J07045 |
+| Lớp đọc file serialize | `implements Serializable`, đúng package đề | J07013 |
+
+Ví dụ lớp chuẩn (rút gọn từ `J05005/Main.java`):
 
 ```java
 class SinhVien05005 {
     private String maSV;
     private String hoTen;
-    private String ngaySinh;
     private String lop;
+    private String ngaySinh;
     private double gpa;
 
-    public SinhVien05005() { }
-
-    public SinhVien05005(String maSV, String hoTen, String lop, String ngaySinh, double gpa) {
-        this.maSV = maSV;
-        this.hoTen = hoTen;
-        this.lop = lop;
-        this.ngaySinh = ngaySinh;
-        this.gpa = gpa;
+    public SinhVien05005() {
+        this.maSV = "";
+        this.hoTen = "";
+        this.lop = "";
+        this.ngaySinh = "";
+        this.gpa = 0;
     }
 
-    public String getHoTen() { return hoTen; }
-    public void setHoTen(String hoTen) { this.hoTen = hoTen; }
-    public double getGpa() { return gpa; }
+    public String getHoTen() {
+        return hoTen;
+    }
+
+    public void setHoTen(String hoTen) {
+        this.hoTen = hoTen;
+    }
 
     @Override
     public String toString() {
@@ -183,164 +196,158 @@ class SinhVien05005 {
 }
 ```
 
-Điểm cần nhớ:
+Ví dụ lớp phân số (`J04014/Main.java`): chuẩn hóa dấu và rút gọn ngay trong constructor.
 
-- Field `private`, truy cập qua getter/setter (đề J04002 `Rectange` yêu cầu đúng tên field, constructor, getter, setter, `findArea`, `findPerimeter`).
-- Tên lớp, tên phương thức viết đúng như đề khi đề quy định (J04016 `Matrix(n,m)`, `nextMatrix(sc)`, `mul`; J04021 `IntSet`; J04022 `WordSet`; J05063 `DaThuc`).
-- In đối tượng bằng `toString()` rồi `System.out.println(obj)`.
-- Mã tự sinh: dùng chỉ số vòng lặp hoặc biến `static` đếm (J05006 `taoMa`), định dạng `String.format("B20DCCN%03d", i)`, `String.format("NV%02d", i)`, `String.format("MH%03d", i)`.
-- Lớp generic có chặn kiểu: `class Pair<K extends Number, V extends Number>` (J04020, J07017), dùng `intValue()` để ép.
-- Khi đề có `main` cố định, giữ nguyên `main`, chỉ viết các lớp để main chạy được (J04017, J04019, J04020, J04021, J04022, J05063, J07009, J07014, J07017, J07045).
+```java
+public PhanSo04014(BigInteger tu, BigInteger mau) {
+    if (mau.signum() < 0) {
+        tu = tu.negate();
+        mau = mau.negate();
+    }
+    BigInteger uoc = tu.gcd(mau);
+    this.tu = tu.divide(uoc);
+    this.mau = mau.divide(uoc);
+}
+```
 
 ---
 
-## 4. Định dạng output
+## 5. Chuẩn hóa dữ liệu
 
-| Cần in | Cách viết |
-|---|---|
-| Số thực 2 chữ số | `String.format("%.2f", x)` hoặc `System.out.printf("%.2f%n", x)` |
-| Số có 0 đứng đầu | `%02d`, `%03d`, `%05d` |
-| Xuống dòng trong printf | `%n` (không dùng `\n` trong bài cần đúng dấu xuống dòng hệ điều hành) |
-| Căn chỉnh | `%-10s` (trái), `%10s` (phải) |
-| Tránh dấu phẩy thập phân theo locale | `String.format(Locale.US, "%.3f", x)` (J01003, J01005, J04019, J05019, J07018) |
-| Số nguyên lớn | `long`, in trực tiếp, không dùng `%d` với `double` |
-| Bỏ đuôi `.0` | in bằng `BigDecimal.stripTrailingZeros()` (J04013) hoặc tính theo đơn vị 0.1 bằng `int` rồi in `%d.%d` (J05057, J07052, J07055) |
-| Tránh `-0.00` | chuẩn hóa: `if (Math.abs(x) < 1e-9) x = 0;` (J01003) |
-| Nối chuỗi lớn | `StringBuilder`, in một lần cuối (J01005, J02020, J02026) |
-| Nối phần tử có dấu phân cách | `String.join(" ", list)` hoặc `StringJoiner` (J02005, J02006, J07022) |
+Bảng tổng hợp các phép chuẩn hóa hay gặp, mỗi phép có dữ liệu vào và kết quả.
 
-Ví dụ lấy từ `J04006.java`:
+| Phép chuẩn hóa | Cách viết | Vào | Ra |
+|---|---|---|---|
+| Xóa khoảng trắng đầu cuối | `s.trim()` | `"  An  "` | `"An"` |
+| Gộp nhiều dấu cách | `s.trim().split("\\s+")` | `"nguyen   van  a"` | `["nguyen","van","a"]` |
+| Viết hoa chữ đầu mỗi từ | hàm `chuanHoaTen` bên dưới | `"  nGUYEN   vAN a "` | `"Nguyen Van A"` |
+| Ngày `d/m/yyyy` thành `dd/mm/yyyy` | `String.format("%02d/%02d/%s", ...)` | `"2/9/2003"` | `"02/09/2003"` |
+| Mã tự sinh | `String.format("B20DCCN%03d", i)` | `i = 7` | `"B20DCCN007"` |
+| Mã nhân viên | `String.format("NV%02d", i)` | `i = 5` | `"NV05"` |
+| Số thực 2 chữ số | `String.format("%.2f", x)` | `3.14159` | `"3.14"` |
+| Số thực không đuôi `.0` | `BigDecimal.stripTrailingZeros()` | `2.50` | `2.5` |
+| Chặn `-0.00` | `if (Math.abs(x) < 1e-9) x = 0;` | `-0.0` | `0.00` |
+| Bỏ số 0 đầu | `new BigInteger(s).toString()` | `"000123"` | `"123"` |
+| Giờ thành phút | `h * 60 + m` | `"07:30"` | `450` |
+| Qua nửa đêm | cộng 1440 nếu âm | `23:00` đến `01:00` | `120` phút |
+| Chữ cái đầu mỗi từ làm mã | `x.charAt(0)` | `"Nguyen Van A"` | `"NVA"` |
+| Tách tên và họ đệm | `s.lastIndexOf(' ')` | `"Nguyen Van A"` | tên `A`, họ đệm `Nguyen Van` |
+| Số ngày giữa hai ngày | `ChronoUnit.DAYS.between` | `1/1/2020`, `10/1/2020` | `9` (cộng 1 nếu tính cả ngày đầu) |
+| Khóa sắp xếp ngày | `nam * 10000 + thang * 100 + ngay` | `5/2/2003` | `20030205` |
 
-```java
-System.out.println("B20DCCN001 " + name + " " + gradeClass + " "
-        + sv.formatBirthdate(birthDate) + " " + sv.formatGpa(gpa));
-```
-
-Chuẩn hóa ngày `d/m/yyyy` thành `dd/mm/yyyy`:
-
-```java
-String[] t = ngaySinh.split("/");
-String d = String.format("%02d/%02d/%s", Integer.parseInt(t[0]), Integer.parseInt(t[1]), t[2]);
-```
-
-Làm tròn:
-
-- Nửa lên theo số nguyên, không dùng `double` để khỏi sai số: `(x * 5 + 50) / 100` (J05036), `(n * k + 5) / 10` (J05049), `(tong + 10) / 20` (J07053).
-- Làm tròn lên: `(a + b - 1) / b` (J05037), `(m + 2) / 3` (J05071).
-- Làm tròn đến nghìn: `Math.round(v / 1000.0) * 1000` (J05043, J05044).
-- Tránh `Math.round` trên số thực sát biên .5; ưu tiên đổi sang số nguyên (đơn vị 0.1 hoặc 0.01) rồi chia.
-
----
-
-## 5. Xử lý chuỗi, ngày, chuẩn hóa tên
-
-### 5.1 Chuẩn hóa họ tên (rất hay gặp: J03004, J05004, J05005, J05082, J07018, J07033, J07035, J07052, J07072)
+Hàm chuẩn hóa họ tên (dùng ở J03004, J05004, J05005, J05082, J07018, J07033, J07035, J07052, J07072):
 
 ```java
-static String chuanHoa(String s) {
-    String[] w = s.trim().split("\\s+");
+static String chuanHoaTen(String s) {
+    String[] w = s.trim().toLowerCase().split("\\s+");
     StringBuilder sb = new StringBuilder();
     for (String x : w) {
         if (sb.length() > 0) sb.append(' ');
-        sb.append(Character.toUpperCase(x.charAt(0)))
-          .append(x.substring(1).toLowerCase());
+        sb.append(Character.toUpperCase(x.charAt(0))).append(x.substring(1));
     }
     return sb.toString();
 }
 ```
 
-Lấy tên (từ cuối) và họ đệm: `s.lastIndexOf(' ')` rồi `substring` (J07081). Họ viết hoa, tên đệm thường: J03005. Chữ cái đầu mỗi từ làm mã: J05015, J05046 (lấy bằng `x.charAt(0)`).
-
-### 5.2 Hàm chuỗi hay dùng
-
-| Việc | Hàm |
-|---|---|
-| Bỏ khoảng trắng đầu/cuối | `trim()` |
-| Tách theo khoảng trắng (nhiều dấu cách) | `split("\\s+")` |
-| Tách theo ký tự | `split("/")`, `split(":")`, `split("\\.")` |
-| Cắt chuỗi | `substring(a)`, `substring(a, b)` |
-| So sánh nội dung | `equals`, `equalsIgnoreCase` (không dùng `==`) |
-| Tìm | `contains`, `indexOf`, `lastIndexOf` |
-| Ký tự thành số | `c - '0'` |
-| Đảo chuỗi | `new StringBuilder(s).reverse().toString()` |
-| Kiểm tra thuận nghịch | hai con trỏ `i`, `j` hoặc so sánh với bản đảo (J03006..J03008) |
-| Xóa 0 đầu | `s.replaceFirst("^0+", "")` hoặc `new BigInteger(s)` (J01010, J07085) |
-| Kiểm tra định dạng | regex: `s.matches("[1-9][0-9]*")` (J03024), `[A-Z]\\d{3}[12]` (J05052) |
-| Thay nhiều ký tự | `replaceAll("[,.;!?]", " ")` (J07011) |
-| Chữ thường/hoa | `toLowerCase()`, `toUpperCase()` |
-
-### 5.3 Ngày giờ
-
-- Chuỗi giờ `hh:mm`: `split(":")` thành phút `h * 60 + m` rồi trừ nhau; qua nửa đêm cộng 1440 (J05011, J05019).
-- Số ngày giữa hai ngày: `java.time`:
+Hàm chuẩn hóa ngày:
 
 ```java
-DateTimeFormatter f = DateTimeFormatter.ofPattern("d/M/yyyy");
-long ngay = ChronoUnit.DAYS.between(LocalDate.parse(den, f), LocalDate.parse(di, f));
-```
-
-Cộng 1 nếu đề tính cả ngày đầu (J05016, J07051). Mẫu `dd/MM/yyyy HH:mm` cho `LocalDateTime` (J07059, J07060).
-- Khóa sắp xếp ngày bằng số: `nam * 10000 + thang * 100 + ngay` (J05007).
-- Với `java.util.Date` lấy từ file serialize (J07013) dùng `Calendar` hoặc `SimpleDateFormat("dd/MM/yyyy")`.
-
-### 5.4 Các kỹ thuật trích mã
-
-Mã có cấu trúc cố định lấy bằng `substring`: ví dụ mã 7 ký tự chức vụ(2) + bậc(2) + số hiệu(3) (J05065), mã phòng `substring(3,5)` (J05078), mã hàng `substring(1,4)` (J05052).
-
----
-
-## 6. So sánh và sắp xếp
-
-### 6.1 Comparator (cách dùng chính trong repo)
-
-```java
-list.sort((a, b) -> Double.compare(b.getGpa(), a.getGpa()));                 // giảm dần
-list.sort(Comparator.comparing(SinhVien::getMa));                           // chuỗi tăng dần
-list.sort(Comparator.comparingLong(HoaDon::getTien).reversed());           // long giảm dần
-list.sort(Comparator.comparingInt(NV::getBac).reversed().thenComparing(NV::getMa)); // nhiều khóa
-```
-
-| Mục đích | Mẫu |
-|---|---|
-| Giảm dần số | `Double.compare(b, a)`, `Long.compare(b, a)`, hoặc `.reversed()` |
-| Hai khóa trở lên | `.thenComparing(...)`, `.thenComparingInt(...)` |
-| Sắp mảng đối tượng | `Arrays.sort(arr, comparator)` (J05041, J05042) |
-| Collections | `Collections.sort(list)` hoặc `Collections.sort(list, comparator)` |
-
-Lưu ý: `List.sort` và `Arrays.sort` trên đối tượng là sort ổn định, nên cùng khóa giữ thứ tự nhập (J05013, J05056, J05080). Chỉ đặt `thenComparing` khi đề nêu rõ khóa phụ.
-
-### 6.2 Comparable
-
-```java
-class MonHoc34 implements Comparable<MonHoc34> {
-    public int compareTo(MonHoc34 o) { return ten.compareTo(o.ten); }
+static String chuanHoaNgay(String ngay) {
+    String[] t = ngay.split("/");
+    return String.format("%02d/%02d/%s", Integer.parseInt(t[0].trim()), Integer.parseInt(t[1].trim()), t[2].trim());
 }
 ```
 
-Dùng khi cần `Collections.sort(list)` mà không truyền comparator (J07034, J07037, J07045 với `LoaiPhong`).
+Số ngày giữa hai ngày bằng `java.time`:
 
-### 6.3 Sắp xếp mảng nguyên thủy
+```java
+DateTimeFormatter f = DateTimeFormatter.ofPattern("d/M/yyyy");
+long ngay = ChronoUnit.DAYS.between(LocalDate.parse(di, f), LocalDate.parse(den, f));
+```
 
-`Arrays.sort(int[])`. Với mảng đối tượng bọc, `Integer[]` + comparator. Sắp xếp từ điển nhiều dãy: so sánh từng phần tử (J02024, J02025).
+Trích mã có cấu trúc cố định bằng `substring`: mã 7 ký tự gồm chức vụ(2) + bậc(2) + số hiệu(3) (J05065), mã phòng `substring(3,5)` (J05078), mã hàng `substring(1,4)` (J05052).
+
+Hàm chuỗi hay dùng:
+
+| Việc | Hàm | Ví dụ |
+|---|---|---|
+| Tách theo ký tự | `split("/")`, `split(":")`, `split("\\.")` | `"1/2/2003".split("/")` |
+| Cắt chuỗi | `substring(a)`, `substring(a, b)` | `"abcdef".substring(1, 3)` cho `"bc"` |
+| So sánh nội dung | `equals`, `equalsIgnoreCase` | không dùng `==` |
+| Tìm | `contains`, `indexOf`, `lastIndexOf` | `s.indexOf(' ')` |
+| Ký tự thành số | `c - '0'` | `'7' - '0'` cho `7` |
+| Đảo chuỗi | `new StringBuilder(s).reverse().toString()` | `"abc"` cho `"cba"` |
+| Thuận nghịch | hai con trỏ hoặc so với bản đảo | J03006..J03008 |
+| Kiểm tra định dạng | regex `matches` | `s.matches("[1-9][0-9]*")` |
+| Thay nhiều ký tự | `replaceAll` | `s.replaceAll("[,.;!?]", " ")` |
 
 ---
 
-## 7. Mảng, ArrayList, Map, Set
+## 6. Định dạng output
+
+| Cần in | Cách viết | Ví dụ ra |
+|---|---|---|
+| Số thực 2 chữ số | `String.format("%.2f", x)` hoặc `printf("%.2f%n", x)` | `3.14` |
+| Số có 0 đứng đầu | `%02d`, `%03d`, `%05d` | `007` |
+| Xuống dòng trong `printf` | `%n` | |
+| Căn trái / phải | `%-10s` / `%10s` | `"An        "` / `"        An"` |
+| Tránh dấu phẩy thập phân | `String.format(Locale.US, "%.3f", x)` | `1.500` thay vì `1,500` |
+| Số nguyên lớn | `long`, in trực tiếp | `System.out.println(n * (n + 1) / 2)` |
+| Nối chuỗi lớn | `StringBuilder`, in một lần | `sb.append(x).append(' ')` |
+| Nối có dấu phân cách | `String.join(" ", list)` | `"1 2 3"` |
+| Nhiều trường trong một dòng | `toString()` + `println` | `B20DCCN001 Nguyen Van A D20CN01 02/09/2003 3.50` |
+
+Làm tròn:
+
+| Yêu cầu | Cách viết | Ví dụ |
+|---|---|---|
+| Nửa lên theo số nguyên | `(x * 5 + 50) / 100` (J05036), `(n * k + 5) / 10` (J05049), `(tong + 10) / 20` (J07053) | tránh sai số `double` |
+| Làm tròn lên | `(a + b - 1) / b` (J05037), `(m + 2) / 3` (J05071) | `(7 + 2 - 1) / 2 = 4` |
+| Làm tròn đến nghìn | `Math.round(v / 1000.0) * 1000` (J05043, J05044) | `12345` cho `12000` |
+| Gần biên .5 | đổi sang số nguyên (đơn vị 0.1 hoặc 0.01) rồi chia | không dùng `Math.round` trên `double` |
+
+---
+
+## 7. Sắp xếp
+
+| Mục đích | Mẫu | Ví dụ |
+|---|---|---|
+| Số giảm dần | `Double.compare(b, a)` hoặc `.reversed()` | `ds.sort((a, b) -> Double.compare(b.getGpa(), a.getGpa()));` |
+| Chuỗi tăng dần | `Comparator.comparing(...)` | `ds.sort(Comparator.comparing(SinhVien::getMa));` |
+| `long` giảm dần | `comparingLong(...).reversed()` | `ds.sort(Comparator.comparingLong(HoaDon::getTien).reversed());` |
+| Nhiều khóa | `thenComparing(...)` | `comparingInt(NV::getBac).reversed().thenComparing(NV::getMa)` |
+| Mảng đối tượng | `Arrays.sort(arr, cmp)` | J05041, J05042 |
+| Mảng nguyên thủy | `Arrays.sort(int[])` | `Arrays.sort(a);` |
+| Sắp xếp mặc định của lớp | `Comparable` | bên dưới |
+
+`List.sort` và `Arrays.sort` trên đối tượng là sort ổn định, nên cùng khóa thì giữ thứ tự nhập (J05013, J05056, J05080). Chỉ thêm `thenComparing` khi đề nêu rõ khóa phụ.
+
+```java
+class MonHoc34 implements Comparable<MonHoc34> {
+    public int compareTo(MonHoc34 o) {
+        return ten.compareTo(o.ten);
+    }
+}
+```
+
+---
+
+## 8. Cấu trúc dữ liệu
 
 | Cấu trúc | Khi dùng | Bài mẫu |
 |---|---|---|
 | `int[]`, `long[]`, `double[]` | dữ liệu số cố định | J02xxx |
 | `int[][]` | ma trận, bảng hệ số | J02101..J02106, J05077 |
 | `ArrayList<T>` | danh sách đối tượng đọc từ input | hầu hết J05, J06, J07 |
-| `HashMap<K,V>` | tra cứu theo mã, đếm tần suất (`merge(k, 1, Integer::sum)`) | J05076, J06005, J07019 |
-| `TreeMap<K,V>` | đếm và in theo thứ tự khóa tăng dần | J07004..J07006, J07015, J07029 |
+| `HashMap<K,V>` | tra cứu theo mã, đếm tần suất | J05076, J06005, J07019 |
+| `TreeMap<K,V>` | đếm và in theo khóa tăng dần | J07004..J07006, J07015, J07029 |
 | `LinkedHashMap` | giữ thứ tự xuất hiện đầu tiên | J02007, J03020, J05019, J08010 |
 | `TreeSet<T>` | tập sắp xếp và loại trùng | J02005, J02006, J04021, J04022, J07014 |
-| `HashSet<T>` | kiểm tra thuộc tập O(1) | J07030, J07031, J07040 |
+| `HashSet<T>` | kiểm tra thuộc tập | J07030, J07031, J07040 |
 | `ArrayDeque<T>` hoặc `Stack<T>` | ngăn xếp, ngoặc, stack đơn điệu | J03017, J03027, J08020..J08023, JKT014 |
 | `Queue` + mảng khoảng cách | BFS | J08024..J08029 |
 
-Mẫu đếm tần suất:
+Đếm tần suất:
 
 ```java
 Map<Integer, Integer> dem = new TreeMap<>();
@@ -349,68 +356,13 @@ for (Map.Entry<Integer, Integer> e : dem.entrySet())
     System.out.println(e.getKey() + " " + e.getValue());
 ```
 
-Mẫu mô phỏng nhóm/bảng (J06005): mỗi thực thể một lớp (`KhachHang`, `MatHang`, `HoaDon`), mã tự sinh, tra cứu qua chỉ số từ mã hoặc `HashMap`.
-
-Mẫu nhóm theo khóa trong `LinkedHashMap`:
+Nhóm theo khóa:
 
 ```java
 map.computeIfAbsent(ma, TramDo05019::new).them(...);
 ```
 
----
-
-## 8. BigInteger và số học
-
-```java
-BigInteger a = new BigInteger(sc.next());
-a.add(b); a.subtract(b); a.multiply(b);
-a.gcd(b);
-a.mod(BigInteger.valueOf(11)).signum() == 0;   // chia hết
-a.subtract(b).abs();
-```
-
-- Tổng/hiệu số lớn: J03012..J03015. BCNN số lớn: `a.multiply(b).divide(a.gcd(b))` (J03033). Chia hết số 1000 chữ số: J03016, J03039.
-- Mọi bài đề nói "tới 1e18" dùng `long`; tới 1e9 nhân với nhau hoặc cộng dồn cũng dùng `long` (J01002 Gauss dùng `long` để khỏi tràn).
-- Lũy thừa nhanh theo modulo: `res = res * a % MOD` với `long` (J01021).
-- UCLN Euclid: `while (b != 0) { long t = a % b; a = b; b = t; }`; BCNN `a / gcd * b` (chia trước, nhân sau để tránh tràn) (J01011).
-- Số nguyên tố: thử chia `i * i <= n` với `long` (J01004, J01014); nhiều truy vấn dùng sàng (J01013, J02019).
-- Phân số: lớp riêng, chuẩn hóa dấu về tử, rút gọn bằng `gcd` (J04004, J04014).
-- Thập phân chính xác: `BigDecimal` (J04013).
-- Căn nguyên: `Math.sqrt` rồi vòng chỉnh `while (r * r > n) r--;` (J01026).
-
----
-
-## 9. Mẫu lời giải theo nhóm đề
-
-| Nhóm | Nội dung | Kỹ thuật điển hình |
-|---|---|---|
-| J01 | toán cơ bản, số nguyên tố, Fibonacci, BCNN/UCLN | vòng lặp, `long`, Euclid, sàng |
-| J02 | mảng, ma trận, sắp xếp, tổ hợp | `Arrays.sort`, hai con trỏ, backtracking, bitmask, TreeSet |
-| J03 | chuỗi, số lớn, thuận nghịch | `split`, StringBuilder, stack, BigInteger |
-| J04 | lớp và đối tượng | class + constructor + getter, `toString`, generic |
-| J05 | quản lý danh sách (SV, NV, thí sinh, hóa đơn...) | đọc nhiều dòng, tính toán, `List.sort`, lọc theo truy vấn |
-| J06 | mô hình nhiều lớp (khách hàng, mặt hàng, hóa đơn) | nhiều lớp, mã tự sinh, tra cứu bằng Map |
-| J07 | đọc/ghi file, serialize | `Scanner(File)`, `ObjectInputStream`, sắp xếp, java.time |
-| J08 | cấu trúc dữ liệu (stack, queue, đồ thị) | stack đơn điệu, BFS, đếm cặp bằng HashMap |
-| JKT, TN | bài mở rộng | bitmask, stack, bảng tra hệ số |
-
-Ví dụ ngắn cho bài J05 điển hình (nhập danh sách, tính, sắp xếp, in):
-
-```java
-Scanner sc = new Scanner(System.in);
-int n = Integer.parseInt(sc.nextLine().trim());
-List<HoaDon05012> ds = new ArrayList<>();
-for (int i = 0; i < n; i++) {
-    String ten = sc.nextLine().trim();
-    long gia = Long.parseLong(sc.nextLine().trim());
-    long sl = Long.parseLong(sc.nextLine().trim());
-    ds.add(new HoaDon05012(ten, gia, sl));
-}
-ds.sort((a, b) -> Long.compare(b.getTong(), a.getTong()));
-for (HoaDon05012 h : ds) System.out.println(h);
-```
-
-Ví dụ J08 điển hình (ngoặc đúng dài nhất):
+Ngoặc đúng dài nhất (J08):
 
 ```java
 Deque<Integer> st = new ArrayDeque<>();
@@ -428,24 +380,44 @@ for (int i = 0; i < s.length(); i++) {
 
 ---
 
-## 10. Lỗi hay gặp và cách tránh
+## 9. Số học và số lớn
 
-1. Trộn `nextInt()` và `nextLine()`: đọc cả dòng rồi `parse` (mục 2.2).
-2. Tràn `int`: tổng, tích, giai thừa dùng `long`; số lớn hơn dùng `BigInteger`.
-3. Dùng `==` so sánh chuỗi: dùng `equals`.
-4. Dùng `Math.round` trên số thực sát nửa: đổi sang số nguyên đơn vị nhỏ rồi chia.
-5. Sai locale làm in `1,50` thay vì `1.50`: dùng `Locale.US` khi cần.
-6. In `-0.00`: chuẩn hóa về 0.
-7. Quên `throws FileNotFoundException` / `IOException` / `ClassNotFoundException` ở `main` khi đọc file.
-8. Tên file input sai chữ hoa chữ thường (`DATA.in` khác `data.in` trên máy chủ chấm).
-9. Trùng tên lớp trong cùng package `org.example`: dùng hậu tố mã bài hoặc lớp lồng `static`.
-10. Lớp public sai tên file: tên lớp public phải bằng tên file.
-11. Đọc dòng cuối bị thiếu xuống dòng: dùng `hasNextLine()`/`hasNext()` để bảo vệ.
-12. Quên khoảng trắng thừa ở cuối dòng khi nối: dùng `String.join` hoặc `StringBuilder` với điều kiện `if (sb.length() > 0)`.
-13. Hai khoảng trắng ở đầu ra theo mẫu đề (J05011) hay dòng trống giữa test (J02022, J05065): bám sát mẫu output.
-14. Sample trong đề đôi khi có lỗi gõ (J03013 `0999900`, J02036); ưu tiên logic đúng nhưng ghi chú để kiểm tra lại với chấm.
-15. Tham số thời điểm không nêu (J05055, J05060 dùng năm 2021 suy ra từ mẫu): nhớ ghi chú giả định.
-16. Đọc file serialize: lớp tùy biến phải trùng package và tên với file tạo ra, cần `serialVersionUID` nếu đề cung cấp.
+| Việc | Cách viết | Bài mẫu |
+|---|---|---|
+| Tổng, tích có thể tràn `int` | dùng `long` | J01002 |
+| Số lớn hơn `long` | `BigInteger`: `add`, `subtract`, `multiply`, `divide`, `mod`, `gcd` | J03012..J03016, J03039 |
+| BCNN số lớn | `a.multiply(b).divide(a.gcd(b))` | J03033 |
+| Chia hết | `a.mod(BigInteger.valueOf(11)).signum() == 0` | J03016 |
+| UCLN | `while (b != 0) { long t = a % b; a = b; b = t; }` | J01011 |
+| BCNN | `a / gcd * b` (chia trước, nhân sau) | J01011 |
+| Lũy thừa theo modulo | `res = res * a % MOD` | J01021 |
+| Số nguyên tố | thử chia `i * i <= n` | J01004, J01014 |
+| Nhiều truy vấn nguyên tố | sàng | J01013, J02019 |
+| Phân số | lớp riêng, dấu về tử, rút gọn bằng `gcd` | J04004, J04014 |
+| Thập phân chính xác | `BigDecimal` | J04013 |
+| Căn nguyên | `Math.sqrt` rồi chỉnh `while (r * r > n) r--;` | J01026 |
+
+---
+
+## 10. Lỗi hay gặp
+
+| # | Lỗi | Cách tránh | Ví dụ |
+|---|---|---|---|
+| 1 | trộn `nextInt()` và `nextLine()` | đọc cả dòng rồi `parse` | mục 3 |
+| 2 | tràn `int` | dùng `long` hoặc `BigInteger` | `long n = sc.nextLong();` |
+| 3 | so sánh chuỗi bằng `==` | dùng `equals` | `a.equals(b)` |
+| 4 | `Math.round` sát nửa | đổi sang số nguyên rồi chia | `(x * 5 + 50) / 100` |
+| 5 | in `1,50` do locale | `Locale.US` | `String.format(Locale.US, "%.2f", x)` |
+| 6 | in `-0.00` | chuẩn hóa về 0 | `if (Math.abs(x) < 1e-9) x = 0;` |
+| 7 | thiếu `throws` khi đọc file | khai báo ở `main` | `throws FileNotFoundException` |
+| 8 | tên file input sai hoa thường | chép đúng từ đề | `DATA.in` khác `data.in` |
+| 9 | lớp public sai tên file | lớp public là `Main` trong `Main.java` | |
+| 10 | dư dấu cách cuối dòng | `String.join` hoặc `if (sb.length() > 0)` | |
+| 11 | hỏng khi hết input | bảo vệ bằng `hasNextLine()` | |
+| 12 | lệch mẫu output (hai dấu cách, dòng trống giữa test) | bám sát mẫu đề | J05011, J02022, J05065 |
+| 13 | sample đề có lỗi gõ | ưu tiên logic đúng, kiểm tra lại với chấm | J03013, J02036 |
+| 14 | thời điểm không nêu trong đề | suy từ mẫu và ghi giả định | J05055, J05060 dùng năm 2021 |
+| 15 | đọc serialize sai lớp | đúng package, tên lớp và `serialVersionUID` | J07013 |
 
 ---
 
@@ -453,244 +425,244 @@ for (int i = 0; i < s.length(); i++) {
 
 Chú giải trạng thái: **ok** = biên dịch và khớp mẫu; **unverified** = có lời giải nhưng còn giả định hoặc chưa đối chiếu được đề/dữ liệu chấm; **failed** = không viết được vì không đọc được đề; **existing** = file có sẵn của người dùng, không ghi đè.
 
-Cột "File" là đường dẫn tính từ `OOP/src/main/java`. Bài `org/example/<Mã>.java` ghi tắt là `o/<Mã>`; bài `<Mã>/Main.java` ghi tắt là `<Mã>/Main`.
+Cột "File" là đường dẫn tính từ `src/main/main`; mọi bài đều là `<Mã>/Main.java`.
 
 ### 11.1 Mở đầu, J01
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| CHELLO | o/CHELLO | in chuỗi cố định | ok |
+| CHELLO | CHELLO/Main | in chuỗi cố định | ok |
 | HELLOFILE | HELLOFILE/Main | `File` + `Scanner` đọc `Hello.txt`, `hasNextLine` | ok |
-| HELLOJAR | o/HELLOJAR | mô phỏng lớp của jar (Student, Subject, Rule, Invoice, InvoiceView) và PaymentController, tổng tín chỉ x đơn giá | unverified (không có jar thật, API có thể lệch) |
-| J01001 | o/J01001 | `long`, chu vi/diện tích, cạnh không dương in `0 0` | ok |
-| J01002 | o/J01002 | công thức Gauss `n(n+1)/2` với `long` | ok |
-| J01003 | o/J01003 | giải ax+b=0, `%.2f` Locale.US, chuẩn hóa -0.0 | ok |
-| J01004 | o/J01004 | số nguyên tố, thử chia tới căn | ok |
-| J01005 | o/J01005 | diện tích đồng dạng `H*sqrt(i/N)`, StringBuilder | ok |
-| J01006 | o/J01006 | Fibonacci lặp với `long` | ok |
-| J01007 | o/J01007 | sinh Fibonacci đến n để kiểm tra | ok |
-| J01008 | o/J01008 | phân tích thừa số nguyên tố | ok |
-| J01009 | o/J01009 | tổng giai thừa, cộng dồn `long` | ok |
-| J01010 | o/J01010 | số dạng `String`, ánh xạ chữ số, bỏ 0 đầu | ok |
-| J01011 | o/J01011 | Euclid, BCNN = a/gcd*b | ok |
-| J01012 | o/J01012 | đếm ước chẵn theo cặp (d, n/d) | ok |
-| J01013 | o/J01013 | sàng ước nguyên tố nhỏ nhất tới 2e6 | ok |
-| J01014 | o/J01014 | thử chia, ước nguyên tố lớn nhất | ok |
-| J01016 | o/J01016 | đếm ký tự '4' và '7' trong `String` | ok |
-| J01017 | o/J01017 | chênh lệch chữ số liền kề bằng 1 | ok |
-| J01018 | o/J01018 | tổng chữ số chia hết 10 và chênh 2 | ok |
-| J01020 | o/J01020 | bitmask 10 bit các chữ số của bội N | ok |
-| J01021 | o/J01021 | lũy thừa nhanh theo modulo | ok |
-| J01022 | o/J01022 | truy hồi ngược theo độ dài Fibonacci | ok |
-| J01023 | o/J01023 | brute force khớp mẫu '?' | ok |
-| J01024 | o/J01024 | đọc `String`, kiểm tra ký tự thuộc {0,1,2} | ok |
-| J01025 | o/J01025 | bounding box hai hình chữ nhật | ok |
-| J01026 | o/J01026 | căn nguyên có vòng chỉnh | ok |
+| HELLOJAR | HELLOJAR/Main | mô phỏng lớp của jar (Student, Subject, Rule, Invoice, InvoiceView) và PaymentController, tổng tín chỉ x đơn giá | unverified (không có jar thật, API có thể lệch) |
+| J01001 | J01001/Main | `long`, chu vi/diện tích, cạnh không dương in `0 0` | ok |
+| J01002 | J01002/Main | công thức Gauss `n(n+1)/2` với `long` | ok |
+| J01003 | J01003/Main | giải ax+b=0, `%.2f` Locale.US, chuẩn hóa -0.0 | ok |
+| J01004 | J01004/Main | số nguyên tố, thử chia tới căn | ok |
+| J01005 | J01005/Main | diện tích đồng dạng `H*sqrt(i/N)`, StringBuilder | ok |
+| J01006 | J01006/Main | Fibonacci lặp với `long` | ok |
+| J01007 | J01007/Main | sinh Fibonacci đến n để kiểm tra | ok |
+| J01008 | J01008/Main | phân tích thừa số nguyên tố | ok |
+| J01009 | J01009/Main | tổng giai thừa, cộng dồn `long` | ok |
+| J01010 | J01010/Main | số dạng `String`, ánh xạ chữ số, bỏ 0 đầu | ok |
+| J01011 | J01011/Main | Euclid, BCNN = a/gcd*b | ok |
+| J01012 | J01012/Main | đếm ước chẵn theo cặp (d, n/d) | ok |
+| J01013 | J01013/Main | sàng ước nguyên tố nhỏ nhất tới 2e6 | ok |
+| J01014 | J01014/Main | thử chia, ước nguyên tố lớn nhất | ok |
+| J01016 | J01016/Main | đếm ký tự '4' và '7' trong `String` | ok |
+| J01017 | J01017/Main | chênh lệch chữ số liền kề bằng 1 | ok |
+| J01018 | J01018/Main | tổng chữ số chia hết 10 và chênh 2 | ok |
+| J01020 | J01020/Main | bitmask 10 bit các chữ số của bội N | ok |
+| J01021 | J01021/Main | lũy thừa nhanh theo modulo | ok |
+| J01022 | J01022/Main | truy hồi ngược theo độ dài Fibonacci | ok |
+| J01023 | J01023/Main | brute force khớp mẫu '?' | ok |
+| J01024 | J01024/Main | đọc `String`, kiểm tra ký tự thuộc {0,1,2} | ok |
+| J01025 | J01025/Main | bounding box hai hình chữ nhật | ok |
+| J01026 | J01026/Main | căn nguyên có vòng chỉnh | ok |
 
 ### 11.2 J02
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| J02004 | o/J02004 | hai con trỏ thuận nghịch trên `long[]` | ok |
-| J02005 | o/J02005 | TreeSet giao hai tập | ok |
-| J02006 | o/J02006 | TreeSet hợp hai tập | ok |
-| J02007 | o/J02007 | LinkedHashMap đếm theo thứ tự xuất hiện | ok |
-| J02008 | o/J02008 | BCNN 1..i bằng BigInteger | ok |
-| J02009 | o/J02009 | sắp theo thời điểm đến, mô phỏng một quầy | ok |
-| J02010 | o/J02010 | sắp xếp đổi chỗ trực tiếp, in từng bước | ok |
-| J02011 | o/J02011 | sắp xếp chọn, in từng bước | ok |
-| J02012 | o/J02012 | sắp xếp chèn, in từng bước | ok |
-| J02013 | o/J02013 | nổi bọt có cờ `swapped` | ok |
-| J02014 | o/J02014 | tổng tiền tố và hậu tố | ok |
-| J02016 | o/J02016 | bình phương, sắp xếp, hai con trỏ (bộ ba Pytago) | ok |
-| J02017 | o/J02017 | stack rút gọn theo chẵn lẻ | ok |
-| J02019 | o/J02019 | sàng tổng ước | ok |
-| J02020 | o/J02020 | sinh tổ hợp đệ quy | ok |
-| J02021 | o/J02021 | sinh tổ hợp, ghép chữ số | ok |
-| J02022 | o/J02022 | hoán vị quay lui có cắt tỉa | ok |
-| J02023 | o/J02023 | tham lam theo từng chữ số | ok |
-| J02024 | o/J02024 | bitmask tập con, tổng lẻ, sắp từ điển | ok |
-| J02025 | o/J02025 | bitmask tập con, tổng nguyên tố | ok |
-| J02026 | o/J02026 | tổ hợp chập K đã sắp xếp | ok |
-| J02027 | o/J02027 | sắp xếp và hai con trỏ đếm cặp | ok |
-| J02028 | o/J02028 | cửa sổ trượt tổng bằng K | ok |
-| J02033 | o/J02033 | tham lam lật dấu K lần | ok |
-| J02034 | o/J02034 | mảng đánh dấu `boolean[201]` | ok |
-| J02035 | o/J02035 | đọc nhanh byte, tìm chỉ số giảm đầu tiên | ok |
-| J02036 | o/J02036 | BCNN lân cận để dựng mảng B | ok (mẫu đề có thể gõ nhầm) |
-| J020356 | o/J020356 | tham lam số nhỏ nhất/lớn nhất theo tổng chữ số | ok |
-| J02037 | o/J02037 | đọc theo dòng, đếm chẵn lẻ | ok |
-| J02101 | o/J02101 | duyệt zigzag ma trận | ok |
-| J02102 | o/J02102 | sắp xếp rồi điền xoắn ốc | ok |
-| J02103 | o/J02103 | A nhân chuyển vị của A | ok |
-| J02104 | o/J02104 | duyệt nửa trên ma trận kề lấy cạnh | ok |
-| J02105 | o/J02105 | ma trận kề sang danh sách kề | ok |
-| J02106 | o/J02106 | đếm hàng nhị phân nhiều số 1 | ok |
+| J02004 | J02004/Main | hai con trỏ thuận nghịch trên `long[]` | ok |
+| J02005 | J02005/Main | TreeSet giao hai tập | ok |
+| J02006 | J02006/Main | TreeSet hợp hai tập | ok |
+| J02007 | J02007/Main | LinkedHashMap đếm theo thứ tự xuất hiện | ok |
+| J02008 | J02008/Main | BCNN 1..i bằng BigInteger | ok |
+| J02009 | J02009/Main | sắp theo thời điểm đến, mô phỏng một quầy | ok |
+| J02010 | J02010/Main | sắp xếp đổi chỗ trực tiếp, in từng bước | ok |
+| J02011 | J02011/Main | sắp xếp chọn, in từng bước | ok |
+| J02012 | J02012/Main | sắp xếp chèn, in từng bước | ok |
+| J02013 | J02013/Main | nổi bọt có cờ `swapped` | ok |
+| J02014 | J02014/Main | tổng tiền tố và hậu tố | ok |
+| J02016 | J02016/Main | bình phương, sắp xếp, hai con trỏ (bộ ba Pytago) | ok |
+| J02017 | J02017/Main | stack rút gọn theo chẵn lẻ | ok |
+| J02019 | J02019/Main | sàng tổng ước | ok |
+| J02020 | J02020/Main | sinh tổ hợp đệ quy | ok |
+| J02021 | J02021/Main | sinh tổ hợp, ghép chữ số | ok |
+| J02022 | J02022/Main | hoán vị quay lui có cắt tỉa | ok |
+| J02023 | J02023/Main | tham lam theo từng chữ số | ok |
+| J02024 | J02024/Main | bitmask tập con, tổng lẻ, sắp từ điển | ok |
+| J02025 | J02025/Main | bitmask tập con, tổng nguyên tố | ok |
+| J02026 | J02026/Main | tổ hợp chập K đã sắp xếp | ok |
+| J02027 | J02027/Main | sắp xếp và hai con trỏ đếm cặp | ok |
+| J02028 | J02028/Main | cửa sổ trượt tổng bằng K | ok |
+| J02033 | J02033/Main | tham lam lật dấu K lần | ok |
+| J02034 | J02034/Main | mảng đánh dấu `boolean[201]` | ok |
+| J02035 | J02035/Main | đọc nhanh byte, tìm chỉ số giảm đầu tiên | ok |
+| J02036 | J02036/Main | BCNN lân cận để dựng mảng B | ok (mẫu đề có thể gõ nhầm) |
+| J020356 | J020356/Main | tham lam số nhỏ nhất/lớn nhất theo tổng chữ số | ok |
+| J02037 | J02037/Main | đọc theo dòng, đếm chẵn lẻ | ok |
+| J02101 | J02101/Main | duyệt zigzag ma trận | ok |
+| J02102 | J02102/Main | sắp xếp rồi điền xoắn ốc | ok |
+| J02103 | J02103/Main | A nhân chuyển vị của A | ok |
+| J02104 | J02104/Main | duyệt nửa trên ma trận kề lấy cạnh | ok |
+| J02105 | J02105/Main | ma trận kề sang danh sách kề | ok |
+| J02106 | J02106/Main | đếm hàng nhị phân nhiều số 1 | ok |
 
 ### 11.3 J03
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| J03004 | o/J03004 | chuẩn hóa họ tên | ok |
-| J03005 | o/J03005 | in dạng "Tên đệm, HỌ" | ok |
-| J03006 | o/J03006 | thuận nghịch và chữ số chẵn | ok |
-| J03007 | o/J03007 | thuận nghịch, đầu cuối là 8, tổng chia 10 | ok |
-| J03008 | o/J03008 | thuận nghịch và chữ số 2,3,5,7 | ok |
-| J03009 | o/J03009 | HashSet, TreeSet hiệu hai tập từ | ok |
-| J03010 | o/J03010 | sinh email, đếm trùng bằng HashMap | ok |
-| J03011 | o/J03011 | BigInteger gcd | ok |
-| J03012 | o/J03012 | BigInteger cộng, dòng rỗng thành 0 | ok |
-| J03013 | o/J03013 | BigInteger trừ, `abs`, dòng rỗng tính là 0 | ok |
-| J03014 | o/J03014 | BigInteger cộng, bỏ 0 đầu | ok |
-| J03015 | o/J03015 | BigInteger trừ có thể âm | ok |
-| J03016 | o/J03016 | BigInteger chia hết 11 | ok |
-| J03017 | o/J03017 | stack loại "100" | ok |
-| J03018 | o/J03018 | lũy thừa theo chu kỳ 4 | ok |
-| J03019 | o/J03019 | quét từ phải giữ ký tự lớn nhất | ok |
-| J03020 | o/J03020 | LinkedHashMap đếm từ thuận nghịch dài nhất | ok |
-| J03021 | o/J03021 | ánh xạ bàn phím điện thoại | ok |
-| J03022 | o/J03022 | chuẩn hóa câu, tách ở `. ? !` | ok |
-| J03023 | o/J03023 | số La Mã | ok |
-| J03024 | o/J03024 | regex hợp lệ, đếm chẵn lẻ chữ số | ok |
-| J03025 | o/J03025 | đếm cặp đối xứng khác nhau | ok |
-| J03026 | o/J03026 | chuỗi con dài nhất không chứa | ok |
-| J03027 | o/J03027 | stack loại ký tự trùng liền kề | ok |
-| J03028 | o/J03028 | dịch chữ cái theo modulo 26 | ok |
-| J03029 | o/J03029 | chuẩn hóa đoạn văn theo câu | ok |
-| J03030 | o/J03030 | mảng hiệu, đếm đoạn | ok |
-| J03031 | o/J03031 | mảng 26 chữ cái, so sánh với K | ok |
-| J03032 | o/J03032 | đảo từng từ giữ khoảng trắng | ok |
-| J03033 | o/J03033 | BCNN bằng BigInteger | ok |
-| J03035 | o/J03035 | quy hoạch động hai trạng thái | ok |
-| J03036 | o/J03036 | thử các phép xoay chuỗi, đọc đến EOF | ok |
-| J03037 | o/J03037 | đếm cặp đoạn cắt nhau bằng XOR | ok |
-| J03038 | o/J03038 | `boolean[26]` đếm chữ cái khác nhau | ok |
-| J03039 | o/J03039 | BigInteger chia hết lẫn nhau | ok |
-| J03040 | o/J03040 | biển số: lọc 5 chữ số cuối, 4 quy tắc | ok |
+| J03004 | J03004/Main | chuẩn hóa họ tên | ok |
+| J03005 | J03005/Main | in dạng "Tên đệm, HỌ" | ok |
+| J03006 | J03006/Main | thuận nghịch và chữ số chẵn | ok |
+| J03007 | J03007/Main | thuận nghịch, đầu cuối là 8, tổng chia 10 | ok |
+| J03008 | J03008/Main | thuận nghịch và chữ số 2,3,5,7 | ok |
+| J03009 | J03009/Main | HashSet, TreeSet hiệu hai tập từ | ok |
+| J03010 | J03010/Main | sinh email, đếm trùng bằng HashMap | ok |
+| J03011 | J03011/Main | BigInteger gcd | ok |
+| J03012 | J03012/Main | BigInteger cộng, dòng rỗng thành 0 | ok |
+| J03013 | J03013/Main | BigInteger trừ, `abs`, dòng rỗng tính là 0 | ok |
+| J03014 | J03014/Main | BigInteger cộng, bỏ 0 đầu | ok |
+| J03015 | J03015/Main | BigInteger trừ có thể âm | ok |
+| J03016 | J03016/Main | BigInteger chia hết 11 | ok |
+| J03017 | J03017/Main | stack loại "100" | ok |
+| J03018 | J03018/Main | lũy thừa theo chu kỳ 4 | ok |
+| J03019 | J03019/Main | quét từ phải giữ ký tự lớn nhất | ok |
+| J03020 | J03020/Main | LinkedHashMap đếm từ thuận nghịch dài nhất | ok |
+| J03021 | J03021/Main | ánh xạ bàn phím điện thoại | ok |
+| J03022 | J03022/Main | chuẩn hóa câu, tách ở `. ? !` | ok |
+| J03023 | J03023/Main | số La Mã | ok |
+| J03024 | J03024/Main | regex hợp lệ, đếm chẵn lẻ chữ số | ok |
+| J03025 | J03025/Main | đếm cặp đối xứng khác nhau | ok |
+| J03026 | J03026/Main | chuỗi con dài nhất không chứa | ok |
+| J03027 | J03027/Main | stack loại ký tự trùng liền kề | ok |
+| J03028 | J03028/Main | dịch chữ cái theo modulo 26 | ok |
+| J03029 | J03029/Main | chuẩn hóa đoạn văn theo câu | ok |
+| J03030 | J03030/Main | mảng hiệu, đếm đoạn | ok |
+| J03031 | J03031/Main | mảng 26 chữ cái, so sánh với K | ok |
+| J03032 | J03032/Main | đảo từng từ giữ khoảng trắng | ok |
+| J03033 | J03033/Main | BCNN bằng BigInteger | ok |
+| J03035 | J03035/Main | quy hoạch động hai trạng thái | ok |
+| J03036 | J03036/Main | thử các phép xoay chuỗi, đọc đến EOF | ok |
+| J03037 | J03037/Main | đếm cặp đoạn cắt nhau bằng XOR | ok |
+| J03038 | J03038/Main | `boolean[26]` đếm chữ cái khác nhau | ok |
+| J03039 | J03039/Main | BigInteger chia hết lẫn nhau | ok |
+| J03040 | J03040/Main | biển số: lọc 5 chữ số cuối, 4 quy tắc | ok |
 
 ### 11.4 J04
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| J04001 | o/J04001 | file sẵn có | existing |
-| J04002 | o/J04002 | lớp `Rectange` theo đặc tả | ok |
-| J04003 | o/J04003 | file sẵn có | existing |
-| J04004 | o/J04004 | phân số, cộng, rút gọn đệ quy | ok |
-| J04005 | o/J04005 | file sẵn có | existing |
-| J04006 | o/J04006 | file sẵn có (SinhVien đơn giản) | existing |
-| J04007 | o/J04007 | nhân viên, bỏ qua dòng trống | ok |
-| J04008 | o/J04008 | chu vi tam giác, tích có hướng | ok |
-| J04009 | o/J04009 | diện tích Heron | ok |
-| J04010 | o/J04010 | bán kính ngoại tiếp, diện tích đường tròn | ok |
-| J04011 | o/J04011 | lớp `Point3D` + `check` tĩnh, tích hỗn tạp bằng 0 (long), main cố định chép vào J04011 | ok |
-| J04012 | o/J04012 | lương, thưởng, phụ cấp | ok |
-| J04013 | o/J04013 | BigDecimal, điểm ưu tiên khu vực | ok |
-| J04014 | o/J04014 | phân số BigInteger | ok |
-| J04015 | o/J04015 | giáo viên, phụ cấp theo mã | ok |
-| J04016 | o/J04016 | `Matrix` lồng, `nextMatrix`, `mul` ba vòng lặp | ok |
-| J04017 | o/J04017 | `Matrix` lồng, main cố định | ok |
-| J04018 | o/J04018 | số phức | ok |
-| J04019 | o/J04019 | `Point`, `Triangle` lồng, main cố định | ok |
-| J04020 | o/J04020 | `Pair<K extends Number, V extends Number>` | ok |
-| J04021 | o/J04021 | `IntSet` dựa trên TreeSet | ok |
-| J04022 | o/J04022 | `WordSet` hợp và giao | ok |
+| J04001 | J04001/Main | file sẵn có | existing |
+| J04002 | J04002/Main | lớp `Rectange` theo đặc tả | ok |
+| J04003 | J04003/Main | file sẵn có | existing |
+| J04004 | J04004/Main | phân số, cộng, rút gọn đệ quy | ok |
+| J04005 | J04005/Main | file sẵn có | existing |
+| J04006 | J04006/Main | file sẵn có (SinhVien đơn giản) | existing |
+| J04007 | J04007/Main | nhân viên, bỏ qua dòng trống | ok |
+| J04008 | J04008/Main | chu vi tam giác, tích có hướng | ok |
+| J04009 | J04009/Main | diện tích Heron | ok |
+| J04010 | J04010/Main | bán kính ngoại tiếp, diện tích đường tròn | ok |
+| J04011 | J04011/Main | lớp `Point3D` + `check` tĩnh, tích hỗn tạp bằng 0 (long), main cố định chép vào J04011 | ok |
+| J04012 | J04012/Main | lương, thưởng, phụ cấp | ok |
+| J04013 | J04013/Main | BigDecimal, điểm ưu tiên khu vực | ok |
+| J04014 | J04014/Main | phân số BigInteger | ok |
+| J04015 | J04015/Main | giáo viên, phụ cấp theo mã | ok |
+| J04016 | J04016/Main | `Matrix` lồng, `nextMatrix`, `mul` ba vòng lặp | ok |
+| J04017 | J04017/Main | `Matrix` lồng, main cố định | ok |
+| J04018 | J04018/Main | số phức | ok |
+| J04019 | J04019/Main | `Point`, `Triangle` lồng, main cố định | ok |
+| J04020 | J04020/Main | `Pair<K extends Number, V extends Number>` | ok |
+| J04021 | J04021/Main | `IntSet` dựa trên TreeSet | ok |
+| J04022 | J04022/Main | `WordSet` hợp và giao | ok |
 
 ### 11.5 J05
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| J05003 | o/J05003 | SinhVien, mã tự sinh, ngày chuẩn hóa | ok |
-| J05004 | o/J05004 | thêm chuẩn hóa họ tên | ok |
-| J05005 | o/J05005 | sắp xếp GPA giảm dần | ok |
-| J05006 | o/J05006 | mã nhân viên bằng biến `static` | ok |
-| J05007 | o/J05007 | sắp theo khóa ngày yyyymmdd | ok |
-| J05008 | o/J05008 | diện tích đa giác (shoelace) | ok |
-| J05009 | o/J05009 | thủ khoa nhiều người | ok |
-| J05010 | o/J05010 | sắp theo lợi nhuận giảm dần | ok |
-| J05011 | o/J05011 | thời gian chơi qua nửa đêm | ok |
-| J05012 | o/J05012 | hóa đơn, tổng tiền `long` | ok |
-| J05013 | o/J05013 | điểm, xếp loại, sắp xếp ổn định | ok |
-| J05014 | o/J05014 | bảng điểm ưu tiên | ok |
-| J05015 | o/J05015 | tốc độ, mã viết tắt | ok |
-| J05016 | o/J05016 | tiền phòng, `ChronoUnit.DAYS` | ok |
-| J05017 | o/J05017 | tiền điện lũy tiến | ok |
-| J05018 | o/J05018 | điểm trung bình trọng số | ok |
-| J05019 | o/J05019 | trạm đo mưa, LinkedHashMap | ok |
-| J05020 | o/J05020 | sắp theo lớp rồi mã | ok |
-| J05021 | o/J05021 | đọc đến hết, sắp theo mã | ok |
-| J05022 | o/J05022 | lọc theo lớp | ok |
-| J05023 | o/J05023 | lọc theo khóa | ok |
-| J05024 | o/J05024 | lọc theo ngành | ok |
-| J05025 | o/J05025 | giảng viên, sắp theo tên | ok |
-| J05026 | o/J05026 | lọc theo bộ môn | ok |
-| J05027 | o/J05027 | tìm kiếm không phân biệt hoa thường | ok |
-| J05028 | o/J05028 | `Comparator.comparingInt(...).reversed().thenComparing(mã)` | ok |
-| J05029 | o/J05029 | danh sách đối tượng, sort Comparator (số lượng giảm, mã tăng), lọc đoạn [a,b] theo truy vấn | ok |
-| J05030 | o/J05030 | `nextLine`, sort theo mã SV tăng, in kèm số thứ tự, `%.1f` | ok |
-| J05031 | o/J05031 | đọc 6 dòng mỗi SV, sort theo họ tên `compareTo`, `%.1f` | ok |
-| J05032 | o/J05032 | tách dd/mm/yyyy thành khóa yyyymmdd, một lượt tìm trẻ nhất/già nhất | ok |
-| J05033 | o/J05033 | sắp theo giờ phút giây | ok |
-| J05034 | o/J05034 | lọc theo doanh nghiệp, sắp theo tên | ok |
-| J05035 | o/J05035 | như J05034, sắp theo mã | ok |
-| J05036 | o/J05036 | làm tròn nguyên, mã MH%02d | ok |
-| J05037 | o/J05037 | làm tròn lên hàng trăm | ok |
-| J05038 | o/J05038 | bảng lương, dòng tổng cuối | ok |
-| J05040 | o/J05040 | bảng tính công | ok |
-| J05041 | o/J05041 | sắp theo thu nhập giảm dần | ok |
-| J05042 | o/J05042 | bảng xếp hạng nhiều khóa | ok |
-| J05043 | o/J05043 | tạm ứng làm tròn nghìn | ok |
-| J05044 | o/J05044 | lọc theo chức vụ | ok |
-| J05045 | o/J05045 | sắp theo thu nhập, hòa theo mã | ok |
-| J05046 | o/J05046 | nhập kho, chiết khấu, mã viết tắt | ok |
-| J05047 | o/J05047 | sắp theo chiết khấu | ok |
-| J05048 | o/J05048 | nhập xuất, làm tròn nguyên | ok |
-| J05049 | o/J05049 | lọc nhóm hàng, sắp theo thuế | ok |
-| J05050 | o/J05050 | tiền điện theo loại khách | ok |
-| J05051 | o/J05051 | như J05050, sắp giảm dần | ok |
-| J05052 | o/J05052 | đọc dòng, regex mã hàng | ok |
-| J05053 | o/J05053 | sắp theo STT, `%03d` | ok |
-| J05054 | o/J05054 | xếp hạng đồng hạng | ok |
-| J05055 | o/J05055 | VĐV, tuổi theo năm 2021 | ok (giả định năm) |
-| J05056 | o/J05056 | như J05055, sắp theo hạng | ok (giả định năm) |
-| J05057 | o/J05057 | điểm xét tuyển đơn vị 0.1 | ok |
-| J05058 | o/J05058 | sắp điểm giảm dần rồi mã | ok |
-| J05059 | o/J05059 | điểm chuẩn theo chỉ tiêu | ok |
-| J05060 | o/J05060 | điểm thưởng, xếp loại | ok (giả định năm) |
-| J05061 | o/J05061 | sắp theo điểm giảm dần | ok |
-| J05062 | o/J05062 | học bổng theo ngưỡng thứ M | ok |
-| J05063 | o/J05063 | đa thức TreeMap, main cố định | ok |
-| J05064 | o/J05064 | giáo viên, giới hạn HT/HP | ok |
-| J05065 | o/J05065 | chuẩn hóa mã, sắp nhiều khóa | ok |
-| J05066 | o/J05066 | tìm kiếm từ khóa | ok |
-| J05067 | o/J05067 | thuế permille bằng `long` | ok |
-| J05068 | o/J05068 | sắp thành tiền giảm dần | ok |
-| J05069 | o/J05069 | doanh thu CLB bằng Map | ok |
-| J05070 | o/J05070 | sắp doanh thu giảm dần, hòa theo tên | ok |
-| J05071 | o/J05071 | cước điện thoại | ok |
-| J05072 | o/J05072 | sắp cước giảm dần | ok |
-| J05073 | o/J05073 | thuế, vận chuyển theo ký tự đầu | ok |
-| J05074 | o/J05074 | điểm chuyên cần | ok |
-| J05075 | o/J05075 | lọc theo lớp | ok |
-| J05076 | o/J05076 | nhập xuất theo mã hàng | ok |
-| J05077 | o/J05077 | lương theo bảng hệ số 4x4 | ok |
-| J05078 | o/J05078 | lọc theo phòng | ok |
-| J05079 | o/J05079 | lớp học phần, sắp theo nhóm | ok |
-| J05080 | o/J05080 | sắp theo mã môn rồi nhóm | ok |
-| J05081 | o/J05081 | mã MH%03d, sắp lợi nhuận | ok |
-| J05082 | o/J05082 | khách hàng, LocalDate | ok |
+| J05003 | J05003/Main | SinhVien, mã tự sinh, ngày chuẩn hóa | ok |
+| J05004 | J05004/Main | thêm chuẩn hóa họ tên | ok |
+| J05005 | J05005/Main | sắp xếp GPA giảm dần | ok |
+| J05006 | J05006/Main | mã nhân viên bằng biến `static` | ok |
+| J05007 | J05007/Main | sắp theo khóa ngày yyyymmdd | ok |
+| J05008 | J05008/Main | diện tích đa giác (shoelace) | ok |
+| J05009 | J05009/Main | thủ khoa nhiều người | ok |
+| J05010 | J05010/Main | sắp theo lợi nhuận giảm dần | ok |
+| J05011 | J05011/Main | thời gian chơi qua nửa đêm | ok |
+| J05012 | J05012/Main | hóa đơn, tổng tiền `long` | ok |
+| J05013 | J05013/Main | điểm, xếp loại, sắp xếp ổn định | ok |
+| J05014 | J05014/Main | bảng điểm ưu tiên | ok |
+| J05015 | J05015/Main | tốc độ, mã viết tắt | ok |
+| J05016 | J05016/Main | tiền phòng, `ChronoUnit.DAYS` | ok |
+| J05017 | J05017/Main | tiền điện lũy tiến | ok |
+| J05018 | J05018/Main | điểm trung bình trọng số | ok |
+| J05019 | J05019/Main | trạm đo mưa, LinkedHashMap | ok |
+| J05020 | J05020/Main | sắp theo lớp rồi mã | ok |
+| J05021 | J05021/Main | đọc đến hết, sắp theo mã | ok |
+| J05022 | J05022/Main | lọc theo lớp | ok |
+| J05023 | J05023/Main | lọc theo khóa | ok |
+| J05024 | J05024/Main | lọc theo ngành | ok |
+| J05025 | J05025/Main | giảng viên, sắp theo tên | ok |
+| J05026 | J05026/Main | lọc theo bộ môn | ok |
+| J05027 | J05027/Main | tìm kiếm không phân biệt hoa thường | ok |
+| J05028 | J05028/Main | `Comparator.comparingInt(...).reversed().thenComparing(mã)` | ok |
+| J05029 | J05029/Main | danh sách đối tượng, sort Comparator (số lượng giảm, mã tăng), lọc đoạn [a,b] theo truy vấn | ok |
+| J05030 | J05030/Main | `nextLine`, sort theo mã SV tăng, in kèm số thứ tự, `%.1f` | ok |
+| J05031 | J05031/Main | đọc 6 dòng mỗi SV, sort theo họ tên `compareTo`, `%.1f` | ok |
+| J05032 | J05032/Main | tách dd/mm/yyyy thành khóa yyyymmdd, một lượt tìm trẻ nhất/già nhất | ok |
+| J05033 | J05033/Main | sắp theo giờ phút giây | ok |
+| J05034 | J05034/Main | lọc theo doanh nghiệp, sắp theo tên | ok |
+| J05035 | J05035/Main | như J05034, sắp theo mã | ok |
+| J05036 | J05036/Main | làm tròn nguyên, mã MH%02d | ok |
+| J05037 | J05037/Main | làm tròn lên hàng trăm | ok |
+| J05038 | J05038/Main | bảng lương, dòng tổng cuối | ok |
+| J05040 | J05040/Main | bảng tính công | ok |
+| J05041 | J05041/Main | sắp theo thu nhập giảm dần | ok |
+| J05042 | J05042/Main | bảng xếp hạng nhiều khóa | ok |
+| J05043 | J05043/Main | tạm ứng làm tròn nghìn | ok |
+| J05044 | J05044/Main | lọc theo chức vụ | ok |
+| J05045 | J05045/Main | sắp theo thu nhập, hòa theo mã | ok |
+| J05046 | J05046/Main | nhập kho, chiết khấu, mã viết tắt | ok |
+| J05047 | J05047/Main | sắp theo chiết khấu | ok |
+| J05048 | J05048/Main | nhập xuất, làm tròn nguyên | ok |
+| J05049 | J05049/Main | lọc nhóm hàng, sắp theo thuế | ok |
+| J05050 | J05050/Main | tiền điện theo loại khách | ok |
+| J05051 | J05051/Main | như J05050, sắp giảm dần | ok |
+| J05052 | J05052/Main | đọc dòng, regex mã hàng | ok |
+| J05053 | J05053/Main | sắp theo STT, `%03d` | ok |
+| J05054 | J05054/Main | xếp hạng đồng hạng | ok |
+| J05055 | J05055/Main | VĐV, tuổi theo năm 2021 | ok (giả định năm) |
+| J05056 | J05056/Main | như J05055, sắp theo hạng | ok (giả định năm) |
+| J05057 | J05057/Main | điểm xét tuyển đơn vị 0.1 | ok |
+| J05058 | J05058/Main | sắp điểm giảm dần rồi mã | ok |
+| J05059 | J05059/Main | điểm chuẩn theo chỉ tiêu | ok |
+| J05060 | J05060/Main | điểm thưởng, xếp loại | ok (giả định năm) |
+| J05061 | J05061/Main | sắp theo điểm giảm dần | ok |
+| J05062 | J05062/Main | học bổng theo ngưỡng thứ M | ok |
+| J05063 | J05063/Main | đa thức TreeMap, main cố định | ok |
+| J05064 | J05064/Main | giáo viên, giới hạn HT/HP | ok |
+| J05065 | J05065/Main | chuẩn hóa mã, sắp nhiều khóa | ok |
+| J05066 | J05066/Main | tìm kiếm từ khóa | ok |
+| J05067 | J05067/Main | thuế permille bằng `long` | ok |
+| J05068 | J05068/Main | sắp thành tiền giảm dần | ok |
+| J05069 | J05069/Main | doanh thu CLB bằng Map | ok |
+| J05070 | J05070/Main | sắp doanh thu giảm dần, hòa theo tên | ok |
+| J05071 | J05071/Main | cước điện thoại | ok |
+| J05072 | J05072/Main | sắp cước giảm dần | ok |
+| J05073 | J05073/Main | thuế, vận chuyển theo ký tự đầu | ok |
+| J05074 | J05074/Main | điểm chuyên cần | ok |
+| J05075 | J05075/Main | lọc theo lớp | ok |
+| J05076 | J05076/Main | nhập xuất theo mã hàng | ok |
+| J05077 | J05077/Main | lương theo bảng hệ số 4x4 | ok |
+| J05078 | J05078/Main | lọc theo phòng | ok |
+| J05079 | J05079/Main | lớp học phần, sắp theo nhóm | ok |
+| J05080 | J05080/Main | sắp theo mã môn rồi nhóm | ok |
+| J05081 | J05081/Main | mã MH%03d, sắp lợi nhuận | ok |
+| J05082 | J05082/Main | khách hàng, LocalDate | ok |
 
 ### 11.6 J06
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| J06001 | o/J06001 | hóa đơn quần áo | ok |
-| J06002 | o/J06002 | sắp theo tiền phải trả | ok |
-| J06003 | o/J06003 | nhóm nhiệm vụ theo truy vấn | ok |
-| J06004 | o/J06004 | sắp theo mã SV, tra nhiệm vụ | ok |
-| J06005 | o/J06005 | khách hàng, mặt hàng, hóa đơn | ok |
-| J06006 | o/J06006 | sắp theo lợi nhuận | ok |
-| J06007 | o/J06007 | cộng dồn giờ chuẩn giảng viên | ok |
-| J06008 | o/J06008 | lọc lớp theo giảng viên | ok |
+| J06001 | J06001/Main | hóa đơn quần áo | ok |
+| J06002 | J06002/Main | sắp theo tiền phải trả | ok |
+| J06003 | J06003/Main | nhóm nhiệm vụ theo truy vấn | ok |
+| J06004 | J06004/Main | sắp theo mã SV, tra nhiệm vụ | ok |
+| J06005 | J06005/Main | khách hàng, mặt hàng, hóa đơn | ok |
+| J06006 | J06006/Main | sắp theo lợi nhuận | ok |
+| J06007 | J06007/Main | cộng dồn giờ chuẩn giảng viên | ok |
+| J06008 | J06008/Main | lọc lớp theo giảng viên | ok |
 | J06009 | J06009/Main | đọc KH.in, MH.in, HD.in | ok |
 
 ### 11.7 J07
@@ -769,24 +741,26 @@ Cột "File" là đường dẫn tính từ `OOP/src/main/java`. Bài `org/examp
 
 | Mã | File | Kỹ thuật chính | Trạng thái |
 |---|---|---|---|
-| J08010 | o/J08010 | từ thuận nghịch dài nhất, LinkedHashMap | ok |
-| J08011 | o/J08011 | token chữ số không giảm, sort ổn định | ok |
-| J08012 | o/J08012 | cây sao qua bậc đỉnh | ok |
-| J08015 | o/J08015 | HashMap đếm cặp tổng K | ok |
-| J08020 | o/J08020 | ngoặc đúng bằng stack | ok |
-| J08021 | o/J08021 | ngoặc đúng dài nhất, stack chỉ số | ok |
-| J08022 | o/J08022 | phần tử lớn hơn bên phải (stack đơn điệu) | ok |
-| J08023 | o/J08023 | hình chữ nhật lớn nhất trong histogram | ok |
-| J08024 | o/J08024 | BFS theo số dư, số 0/9 | ok |
-| J08025 | o/J08025 | BFS trên chuỗi 6 ký tự, hai phép quay vuông | ok |
-| J08026 | o/J08026 | BFS trạng thái 0..20000 | ok |
-| J08027 | o/J08027 | con trỏ văn bản bằng StringBuilder | ok |
-| J08028 | o/J08028 | histogram hai màu | ok |
-| J08029 | o/J08029 | BFS quân mã 8x8 | ok |
-| JKT013 | o/JKT013 | bitmask số 8 và 6 giảm dần | ok |
-| JKT014 | o/JKT014 | nhịp giá, stack đơn điệu | ok |
-| JKT015 | o/JKT015 | gõ bàn phím, StringBuilder | ok |
-| TN02012 | o/TN02012 | lương, bảng hệ số 2 chiều | ok |
+| J08010 | J08010/Main | từ thuận nghịch dài nhất, LinkedHashMap | ok |
+| J08011 | J08011/Main | token chữ số không giảm, sort ổn định | ok |
+| J08012 | J08012/Main | cây sao qua bậc đỉnh | ok |
+| J08015 | J08015/Main | HashMap đếm cặp tổng K | ok |
+| J08020 | J08020/Main | ngoặc đúng bằng stack | ok |
+| J08021 | J08021/Main | ngoặc đúng dài nhất, stack chỉ số | ok |
+| J08022 | J08022/Main | phần tử lớn hơn bên phải (stack đơn điệu) | ok |
+| J08023 | J08023/Main | hình chữ nhật lớn nhất trong histogram | ok |
+| J08024 | J08024/Main | BFS theo số dư, số 0/9 | ok |
+| J08025 | J08025/Main | BFS trên chuỗi 6 ký tự, hai phép quay vuông | ok |
+| J08026 | J08026/Main | BFS trạng thái 0..20000 | ok |
+| J08027 | J08027/Main | con trỏ văn bản bằng StringBuilder | ok |
+| J08028 | J08028/Main | histogram hai màu | ok |
+| J08029 | J08029/Main | BFS quân mã 8x8 | ok |
+| JKT013 | JKT013/Main | bitmask số 8 và 6 giảm dần | ok |
+| JKT014 | JKT014/Main | nhịp giá, stack đơn điệu | ok |
+| JKT015 | JKT015/Main | gõ bàn phím, StringBuilder | ok |
+| TN02012 | TN02012/Main | lương, bảng hệ số 2 chiều | ok |
+
+---
 
 ---
 
@@ -804,4 +778,4 @@ Thất bại (failed, không có file): không còn bài nào trong danh sách n
 
 Sẵn có, không ghi đè (existing): J04001, J04003, J04005, J04006, J07010, J07056 (J07056 còn lỗi biên dịch `';' expected` ở dòng 86).
 
-Ghi chú về kiểm tra biên dịch: toàn bộ file `org/example/*.java` biên dịch chung không lỗi; các thư mục `<Mã>/Main.java` biên dịch riêng đều qua, ngoại trừ J07056. Trong file mới không còn comment. Trong repo còn vài file `.class` và thư mục `J07010/.cph` của người dùng, giữ nguyên.
+Ghi chú về kiểm tra biên dịch: các thư mục `<Mã>/Main.java` biên dịch riêng đều qua, ngoại trừ J07056. Trong file mới không còn comment.

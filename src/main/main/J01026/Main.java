@@ -15,7 +15,11 @@ public class Main {
             while ((r + 1) * (r + 1) <= n) {
                 r++;
             }
-            System.out.println(r * r == n ? "YES" : "NO");
+            if (r * r == n) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

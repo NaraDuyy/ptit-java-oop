@@ -14,12 +14,20 @@ class TheoDoi05048 {
     }
 
     public long getSoLuongXuat() {
-        long heSo = maHang.charAt(0) == 'A' ? 60 : 70;
+        long heSo;
+        if (maHang.charAt(0) == 'A') {
+            heSo = 60;
+        } else {
+            heSo = 70;
+        }
         return (soLuongNhap * heSo + 50) / 100;
     }
 
     public long getDonGia() {
-        return maHang.charAt(maHang.length() - 1) == 'Y' ? 110000 : 135000;
+        if (maHang.charAt(maHang.length() - 1) == 'Y') {
+            return 110000;
+        }
+        return 135000;
     }
 
     public long getTien() {
@@ -31,9 +39,17 @@ class TheoDoi05048 {
         char cuoi = maHang.charAt(maHang.length() - 1);
         long phanTram;
         if (dau == 'A') {
-            phanTram = cuoi == 'Y' ? 8 : 11;
+            if (cuoi == 'Y') {
+                phanTram = 8;
+            } else {
+                phanTram = 11;
+            }
         } else {
-            phanTram = cuoi == 'Y' ? 17 : 22;
+            if (cuoi == 'Y') {
+                phanTram = 17;
+            } else {
+                phanTram = 22;
+            }
         }
         return getTien() * phanTram / 100;
     }

@@ -21,7 +21,11 @@ public class Main {
             } else {
                 ok = mismatch == 1;
             }
-            System.out.println(ok ? "YES" : "NO");
+            if (ok) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

@@ -76,7 +76,10 @@ class ThiSinh {
     }
 
     private double uuTienDanToc() {
-        return danToc.equalsIgnoreCase("Kinh") ? 0 : 1.5;
+        if (danToc.equalsIgnoreCase("Kinh")) {
+            return 0;
+        }
+        return 1.5;
     }
 
     public double getTongDiem() {
@@ -96,7 +99,12 @@ class ThiSinh {
 
     @Override
     public String toString() {
-        String trangThai = getTongDiem() + 1e-9 >= DIEM_CHUAN ? "Do" : "Truot";
+        String trangThai;
+        if (getTongDiem() + 1e-9 >= DIEM_CHUAN) {
+            trangThai = "Do";
+        } else {
+            trangThai = "Truot";
+        }
         return String.format(Locale.US, "%s %s %.1f %s", ma, chuanHoa(hoTen), getTongDiem(), trangThai);
     }
 }

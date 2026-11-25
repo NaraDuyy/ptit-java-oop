@@ -19,7 +19,11 @@ public class Main {
         int t = sc.nextInt();
         for (int i = 0; i < t; i++) {
             long n = sc.nextLong();
-            System.out.println(laSoFibonacci(n) ? "YES" : "NO");
+            if (laSoFibonacci(n)) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

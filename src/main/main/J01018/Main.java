@@ -18,7 +18,11 @@ public class Main {
                     ok = false;
                 }
             }
-            System.out.println(ok ? "YES" : "NO");
+            if (ok) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

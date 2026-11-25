@@ -39,7 +39,10 @@ class FastReader02035 {
             res = res * 10 + (c - '0');
             c = read();
         }
-        return neg ? -res : res;
+        if (neg) {
+            return -res;
+        }
+        return res;
     }
 
     int nextInt() throws IOException {

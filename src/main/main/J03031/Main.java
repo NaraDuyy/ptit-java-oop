@@ -23,7 +23,11 @@ public class Main {
                 }
             }
             boolean ok = s.length() >= 26 && missing <= k;
-            out.append(ok ? "YES" : "NO").append('\n');
+            if (ok) {
+                out.append("YES").append('\n');
+            } else {
+                out.append("NO").append('\n');
+            }
         }
         System.out.print(out);
     }

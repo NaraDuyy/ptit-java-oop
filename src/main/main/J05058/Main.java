@@ -71,7 +71,12 @@ public class Main {
         Arrays.sort(ds, Comparator.comparingInt(ThiSinh05058::getDiemXetTuyen).reversed()
                 .thenComparing(ThiSinh05058::getMa));
         for (ThiSinh05058 ts : ds) {
-            String trangThai = ts.getDiemXetTuyen() >= DIEM_CHUAN ? "TRUNG TUYEN" : "TRUOT";
+            String trangThai;
+            if (ts.getDiemXetTuyen() >= DIEM_CHUAN) {
+                trangThai = "TRUNG TUYEN";
+            } else {
+                trangThai = "TRUOT";
+            }
             System.out.println(String.format("%s %s %s %s %s", ts.getMa(), ts.getTen(),
                     ThiSinh05058.dinhDang(ts.getUuTien()), ThiSinh05058.dinhDang(ts.getDiemXetTuyen()), trangThai));
         }

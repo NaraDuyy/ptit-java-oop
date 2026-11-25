@@ -15,7 +15,10 @@ public class Main {
         ois.close();
         Comparator<Pair<Integer, Integer>> cmp = (a, b) -> {
             int c = a.getFirst().compareTo(b.getFirst());
-            return c != 0 ? c : a.getSecond().compareTo(b.getSecond());
+            if (c != 0) {
+                return c;
+            }
+            return a.getSecond().compareTo(b.getSecond());
         };
         TreeSet<Pair<Integer, Integer>> ketQua = new TreeSet<>(cmp);
         for (Pair<Integer, Integer> p : ds) {

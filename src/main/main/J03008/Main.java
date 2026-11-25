@@ -18,7 +18,12 @@ public class Main {
                 }
             }
             boolean beautiful = palindrome && onlyPrimeDigits;
-            sb.append(beautiful ? "YES" : "NO").append("\n");
+            if (beautiful) {
+                sb.append("YES");
+            } else {
+                sb.append("NO");
+            }
+            sb.append("\n");
         }
         System.out.print(sb);
     }

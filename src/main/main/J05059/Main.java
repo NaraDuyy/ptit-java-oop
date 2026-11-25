@@ -80,7 +80,12 @@ public class Main {
         int diemChuan = ds.get(Math.min(chiTieu, n) - 1).getDiemXetTuyen();
         System.out.println(String.format("%d.%d", diemChuan / 10, diemChuan % 10));
         for (ThiSinh05059 ts : ds) {
-            String trangThai = ts.getDiemXetTuyen() >= diemChuan ? "TRUNG TUYEN" : "TRUOT";
+            String trangThai;
+            if (ts.getDiemXetTuyen() >= diemChuan) {
+                trangThai = "TRUNG TUYEN";
+            } else {
+                trangThai = "TRUOT";
+            }
             System.out.println(ts.getMaTs() + " " + ts.getHoTen() + " " + ThiSinh05059.formatDiem(ts.getDiemUuTien()) + " "
                     + ThiSinh05059.formatDiem(ts.getDiemXetTuyen()) + " " + trangThai);
         }

@@ -14,7 +14,11 @@ public class Main {
                 }
             }
             String last5 = digits.substring(digits.length() - 5);
-            System.out.println(isBeautiful(last5) ? "YES" : "NO");
+            if (isBeautiful(last5)) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 

@@ -15,7 +15,12 @@ public class Main {
         StringBuilder max = new StringBuilder();
         int rem = s;
         for (int i = 0; i < n; i++) {
-            int start = (i == 0) ? 1 : 0;
+            int start;
+            if (i == 0) {
+                start = 1;
+            } else {
+                start = 0;
+            }
             int limit = Math.min(9, rem);
             for (int d = start; d <= limit; d++) {
                 if (rem - d <= 9 * (n - i - 1)) {

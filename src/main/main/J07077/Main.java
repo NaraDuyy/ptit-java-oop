@@ -34,7 +34,11 @@ class BieuThuc {
         while (pos < s.length() && (s.charAt(pos) == '+' || s.charAt(pos) == '-')) {
             char op = s.charAt(pos++);
             long r = hang();
-            kq = op == '+' ? kq + r : kq - r;
+            if (op == '+') {
+                kq = kq + r;
+            } else {
+                kq = kq - r;
+            }
         }
         return kq;
     }
@@ -44,7 +48,11 @@ class BieuThuc {
         while (pos < s.length() && (s.charAt(pos) == '*' || s.charAt(pos) == '/')) {
             char op = s.charAt(pos++);
             long r = nhanTu();
-            kq = op == '*' ? kq * r : kq / r;
+            if (op == '*') {
+                kq = kq * r;
+            } else {
+                kq = kq / r;
+            }
         }
         return kq;
     }

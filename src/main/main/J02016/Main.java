@@ -33,7 +33,12 @@ public class Main {
                     }
                 }
             }
-            sb.append(found ? "YES" : "NO").append("\n");
+            if (found) {
+                sb.append("YES");
+            } else {
+                sb.append("NO");
+            }
+            sb.append("\n");
         }
         System.out.print(sb);
     }

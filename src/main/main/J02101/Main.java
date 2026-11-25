@@ -18,7 +18,12 @@ public class Main {
             boolean first = true;
             for (int i = 0; i < n; i++) {
                 for (int k = 0; k < n; k++) {
-                    int j = (i % 2 == 0) ? k : n - 1 - k;
+                    int j;
+                    if (i % 2 == 0) {
+                        j = k;
+                    } else {
+                        j = n - 1 - k;
+                    }
                     if (!first) {
                         sb.append(' ');
                     }

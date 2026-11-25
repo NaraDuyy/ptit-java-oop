@@ -25,7 +25,11 @@ public class Main {
             }
             for (int i = 0; i < n; i++) {
                 sb.append(r[i]);
-                sb.append(i + 1 < n ? " " : "\n");
+                if (i + 1 < n) {
+                    sb.append(" ");
+                } else {
+                    sb.append("\n");
+                }
             }
         }
         System.out.print(sb);

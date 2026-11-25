@@ -3,7 +3,10 @@ import java.util.Scanner;
 
 public class Main {
     static long gcd(long a, long b) {
-        return b == 0 ? a : gcd(b, a % b);
+        if (b == 0) {
+            return a;
+        }
+        return gcd(b, a % b);
     }
 
     public static void main(String[] args) {
@@ -24,7 +27,11 @@ public class Main {
             }
             for (int i = 0; i <= n; i++) {
                 sb.append(b[i]);
-                sb.append(i < n ? " " : "\n");
+                if (i < n) {
+                    sb.append(" ");
+                } else {
+                    sb.append("\n");
+                }
             }
         }
         System.out.print(sb);

@@ -5,7 +5,10 @@ import java.util.Scanner;
 
 public class Main {
     private static BigInteger parse(String s) {
-        return s.isEmpty() ? BigInteger.ZERO : new BigInteger(s);
+        if (s.isEmpty()) {
+            return BigInteger.ZERO;
+        }
+        return new BigInteger(s);
     }
 
     public static void main(String[] args) {

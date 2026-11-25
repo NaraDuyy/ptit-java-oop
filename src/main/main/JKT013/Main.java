@@ -14,7 +14,11 @@ public class Main {
                 for (int mask = (1 << len) - 1; mask >= 0; mask--) {
                     StringBuilder sb = new StringBuilder();
                     for (int b = len - 1; b >= 0; b--) {
-                        sb.append(((mask >> b) & 1) == 1 ? '8' : '6');
+                        if (((mask >> b) & 1) == 1) {
+                            sb.append('8');
+                        } else {
+                            sb.append('6');
+                        }
                     }
                     list.add(sb.toString());
                 }

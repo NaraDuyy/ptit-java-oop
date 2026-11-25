@@ -58,7 +58,10 @@ public class Main {
         }
         Collections.sort(ds, (a, b) -> {
             int c = a.getTen().compareTo(b.getTen());
-            return c != 0 ? c : a.getMa().compareTo(b.getMa());
+            if (c != 0) {
+                return c;
+            }
+            return a.getMa().compareTo(b.getMa());
         });
         for (GiangVien05025 gv : ds) {
             System.out.println(gv);

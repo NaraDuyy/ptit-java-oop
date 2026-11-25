@@ -12,7 +12,12 @@ class DaThuc {
         for (String hang : s.trim().split("\\s*\\+\\s*")) {
             int viTriX = hang.indexOf('x');
             String chuoiHeSo = hang.substring(0, viTriX).replace("*", "").trim();
-            BigInteger he = chuoiHeSo.isEmpty() ? BigInteger.ONE : new BigInteger(chuoiHeSo);
+            BigInteger he;
+            if (chuoiHeSo.isEmpty()) {
+                he = BigInteger.ONE;
+            } else {
+                he = new BigInteger(chuoiHeSo);
+            }
             int mu = Integer.parseInt(hang.substring(hang.indexOf('^') + 1).trim());
             heSo.merge(mu, he, BigInteger::add);
         }

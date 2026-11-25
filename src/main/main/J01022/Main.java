@@ -27,6 +27,9 @@ public class Main {
                 n -= 1;
             }
         }
-        return n == 1 ? '0' : '1';
+        if (n == 1) {
+            return '0';
+        }
+        return '1';
     }
 }

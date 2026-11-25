@@ -75,7 +75,13 @@ public class Main {
         }
         for (SinhVien05062 sv : ds) {
             boolean duocNhan = !sv.getHocBong().equals("KHONG") && sv.getTbc() >= nguong;
-            System.out.println(sv.getTen() + ": " + (duocNhan ? sv.getHocBong() : "KHONG"));
+            String ketQua;
+            if (duocNhan) {
+                ketQua = sv.getHocBong();
+            } else {
+                ketQua = "KHONG";
+            }
+            System.out.println(sv.getTen() + ": " + ketQua);
         }
     }
 }

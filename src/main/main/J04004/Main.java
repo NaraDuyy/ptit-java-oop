@@ -31,7 +31,10 @@ class PhanSo04004 {
     }
 
     private static long gcd(long a, long b) {
-        return b == 0 ? a : gcd(b, a % b);
+        if (b == 0) {
+            return a;
+        }
+        return gcd(b, a % b);
     }
 
     @Override

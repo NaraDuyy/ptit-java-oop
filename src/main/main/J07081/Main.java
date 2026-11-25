@@ -62,7 +62,10 @@ class SinhVien {
 
     public String getHoDem() {
         int idx = hoTen.lastIndexOf(' ');
-        return idx < 0 ? "" : hoTen.substring(0, idx);
+        if (idx < 0) {
+            return "";
+        }
+        return hoTen.substring(0, idx);
     }
 
     public static int soSanh(SinhVien a, SinhVien b) {

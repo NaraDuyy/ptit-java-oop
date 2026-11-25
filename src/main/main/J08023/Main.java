@@ -20,7 +20,10 @@ public class Main {
             for (int i = 0; i <= n; i++) {
                 while (!stack.isEmpty() && h[stack.peek()] >= h[i]) {
                     long height = h[stack.pop()];
-                    int left = stack.isEmpty() ? 0 : stack.peek() + 1;
+                    int left = 0;
+                    if (!stack.isEmpty()) {
+                        left = stack.peek() + 1;
+                    }
                     long width = i - left;
                     best = Math.max(best, height * width);
                 }

@@ -29,8 +29,16 @@ public class Main {
         int t = Integer.parseInt(sc.nextLine().trim());
         StringBuilder sb = new StringBuilder();
         while (t-- > 0) {
-            String s = sc.hasNextLine() ? sc.nextLine().trim() : "";
-            sb.append(laDayNgoacDung(s) ? "YES" : "NO").append('\n');
+            String s = "";
+            if (sc.hasNextLine()) {
+                s = sc.nextLine().trim();
+            }
+            if (laDayNgoacDung(s)) {
+                sb.append("YES");
+            } else {
+                sb.append("NO");
+            }
+            sb.append('\n');
         }
         System.out.print(sb);
     }

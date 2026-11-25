@@ -84,7 +84,12 @@ public class Main {
             String maGoc = parts[0];
             long soLuong = Long.parseLong(parts[1]);
             LoaiSanPham06002 loai = dsLoai.get(maGoc.substring(0, 2));
-            long donGia = maGoc.charAt(2) == '1' ? loai.getGia1() : loai.getGia2();
+            long donGia;
+            if (maGoc.charAt(2) == '1') {
+                donGia = loai.getGia1();
+            } else {
+                donGia = loai.getGia2();
+            }
             long thanhTien = donGia * soLuong;
             long giamGia = 0;
             if (soLuong >= 150) {

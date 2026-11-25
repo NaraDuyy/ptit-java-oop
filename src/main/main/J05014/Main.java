@@ -18,7 +18,11 @@ class GiaoVien05014 {
         this.monHoc = layMonHoc(maXetTuyen.charAt(0));
         double uuTien = UU_TIEN[maXetTuyen.charAt(1) - '0'];
         this.tongDiem = tinHoc * 2 + chuyenMon + uuTien;
-        this.ketQua = tongDiem >= 18 ? "TRUNG TUYEN" : "LOAI";
+        if (tongDiem >= 18) {
+            this.ketQua = "TRUNG TUYEN";
+        } else {
+            this.ketQua = "LOAI";
+        }
     }
 
     private static String layMonHoc(char c) {

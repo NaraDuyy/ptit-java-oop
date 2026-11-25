@@ -12,6 +12,10 @@ public class Main {
                 count++;
             }
         }
-        System.out.println(count == 4 || count == 7 ? "YES" : "NO");
+        if (count == 4 || count == 7) {
+            System.out.println("YES");
+        } else {
+            System.out.println("NO");
+        }
     }
 }

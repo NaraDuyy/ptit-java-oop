@@ -39,7 +39,14 @@ class UngVien {
         this.ma = ma;
         this.hoTen = chuanHoa(hoTen);
         this.tuoi = 2021 - namSinh;
-        int thuong = (lyThuyet >= 80 && thucHanh >= 80) ? 20 : (lyThuyet >= 75 && thucHanh >= 75) ? 10 : 0;
+        int thuong;
+        if (lyThuyet >= 80 && thucHanh >= 80) {
+            thuong = 20;
+        } else if (lyThuyet >= 75 && thucHanh >= 75) {
+            thuong = 10;
+        } else {
+            thuong = 0;
+        }
         int tong = lyThuyet + thucHanh + thuong;
         this.diem = Math.min((tong + 10) / 20, 10);
     }

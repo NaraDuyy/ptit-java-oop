@@ -11,7 +11,11 @@ public class Main {
         BigInteger eleven = BigInteger.valueOf(11);
         while (t-- > 0) {
             BigInteger n = new BigInteger(sc.next());
-            sb.append(n.mod(eleven).signum() == 0 ? 1 : 0).append("\n");
+            if (n.mod(eleven).signum() == 0) {
+                sb.append(1).append("\n");
+            } else {
+                sb.append(0).append("\n");
+            }
         }
         System.out.print(sb);
     }

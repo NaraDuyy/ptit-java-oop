@@ -20,6 +20,10 @@ public class Main {
                 break;
             }
         }
-        System.out.println(laHinhSao ? "Yes" : "No");
+        if (laHinhSao) {
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
     }
 }

@@ -46,7 +46,10 @@ public class Main {
     }
 
     private static String dinhDangGon(int t) {
-        return t % 10 == 0 ? String.valueOf(t / 10) : (t / 10) + "." + (t % 10);
+        if (t % 10 == 0) {
+            return String.valueOf(t / 10);
+        }
+        return (t / 10) + "." + (t % 10);
     }
 }
 
@@ -111,7 +114,10 @@ class ThiSinh {
     }
 
     public String getTrangThai(int diemChuan) {
-        return getDiemXetTuyen() >= diemChuan ? "TRUNG TUYEN" : "TRUOT";
+        if (getDiemXetTuyen() >= diemChuan) {
+            return "TRUNG TUYEN";
+        }
+        return "TRUOT";
     }
 
     @Override

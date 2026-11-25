@@ -22,8 +22,17 @@ public class Main {
                 }
             }
             boolean lengthEven = s.length() % 2 == 0;
-            boolean ok = lengthEven ? even > odd : odd > even;
-            System.out.println(ok ? "YES" : "NO");
+            boolean ok;
+            if (lengthEven) {
+                ok = even > odd;
+            } else {
+                ok = odd > even;
+            }
+            if (ok) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
         }
     }
 }

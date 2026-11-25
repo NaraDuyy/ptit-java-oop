@@ -26,7 +26,10 @@ class LoaiSanPham06001 {
     }
 
     public long getGia(char loai) {
-        return loai == '1' ? gia1 : gia2;
+        if (loai == '1') {
+            return gia1;
+        }
+        return gia2;
     }
 }
 

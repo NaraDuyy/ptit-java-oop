@@ -23,13 +23,25 @@ class MatHang05049 {
         } else {
             xuat = (nhap * 7 + 5) / 10;
         }
-        donGia = (cuoi == 'Y') ? 110000 : 135000;
+        if (cuoi == 'Y') {
+            donGia = 110000;
+        } else {
+            donGia = 135000;
+        }
         tien = xuat * donGia;
         int phanTram;
         if (dau == 'A') {
-            phanTram = (cuoi == 'Y') ? 8 : 11;
+            if (cuoi == 'Y') {
+                phanTram = 8;
+            } else {
+                phanTram = 11;
+            }
         } else {
-            phanTram = (cuoi == 'Y') ? 17 : 22;
+            if (cuoi == 'Y') {
+                phanTram = 17;
+            } else {
+                phanTram = 22;
+            }
         }
         thue = tien * phanTram / 100;
     }

@@ -63,7 +63,10 @@ class SanPham {
     }
 
     public long getGia(char loai) {
-        return loai == '1' ? giaLoai1 : giaLoai2;
+        if (loai == '1') {
+            return giaLoai1;
+        }
+        return giaLoai2;
     }
 }
 

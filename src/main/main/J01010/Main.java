@@ -32,7 +32,11 @@ public class Main {
                 continue;
             }
             String result = sb.toString().replaceFirst("^0+", "");
-            System.out.println(result.isEmpty() ? "INVALID" : result);
+            if (result.isEmpty()) {
+                System.out.println("INVALID");
+            } else {
+                System.out.println(result);
+            }
         }
     }
 }

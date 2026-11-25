@@ -16,7 +16,12 @@ public class Main {
                 sum += c - '0';
             }
             boolean beautiful = palindrome && edgeEights && sum % 10 == 0;
-            sb.append(beautiful ? "YES" : "NO").append("\n");
+            if (beautiful) {
+                sb.append("YES");
+            } else {
+                sb.append("NO");
+            }
+            sb.append("\n");
         }
         System.out.print(sb);
     }
