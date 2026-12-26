@@ -4066,12 +4066,14 @@ trinh 8
 doi 5
 ```
 
-> ⚠️ Lời giải bài này chưa AC (WA) và không biên dịch được với Java 8, nộp lên có thể bị CE; `split("\s+")` phải là `split("\\s+")`.
+> ⚠️ Lời giải bài này chưa AC (WA).
 
 <details>
 <summary>Xem lời giải</summary>
 
 ```java
+package J07012;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -4088,7 +4090,7 @@ public class Main {
         Map<String, Integer> demTu = new HashMap<>();
         for (String s : ds) {
             String dong = s.replaceAll("[,.?!:;()\"'\\-/]", " ").toLowerCase().trim();
-            for (String tu : dong.split("\s+")) {
+            for (String tu : dong.split("\\s+")) {
                 if (tu.isEmpty()) {
                     continue;
                 }
@@ -4460,6 +4462,8 @@ Danh sách các số nguyên tố tăng dần và số lần xuất hiện trong
 <summary>Xem lời giải</summary>
 
 ```java
+package J07023;
+
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;

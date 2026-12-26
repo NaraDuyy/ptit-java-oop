@@ -29,7 +29,7 @@ public class Main {
                     left.append(right.charAt(right.length() - 1));
                     right.setLength(right.length() - 1);
                 }
-            } else if (Character.isLetter(c)) {
+            } else if (c != '\r') {
                 left.append(c);
             }
         }

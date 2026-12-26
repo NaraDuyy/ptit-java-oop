@@ -1,4 +1,5 @@
 package J01001;
+
 import java.util.Scanner;
 
 public class Main {
@@ -7,7 +8,7 @@ public class Main {
         long a = sc.nextLong();
         long b = sc.nextLong();
         if (a <= 0 || b <= 0) {
-            System.out.println("0 0");
+            System.out.println("0");
         } else {
             System.out.println(2 * (a + b) + " " + a * b);
         }

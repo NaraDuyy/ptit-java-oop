@@ -15,7 +15,7 @@ public class Main {
         ois.close();
         Map<String, Integer> demTu = new HashMap<>();
         for (String s : ds) {
-            String dong = s.replaceAll("[,.?!:;()\\-/]", " ").toLowerCase().trim();
+            String dong = s.replaceAll("[,.?!:;()\"'\\-/]", " ").toLowerCase().trim();
             for (String tu : dong.split("\\s+")) {
                 if (tu.isEmpty()) {
                     continue;
@@ -34,7 +34,7 @@ public class Main {
         });
         StringBuilder out = new StringBuilder();
         for (String tu : dsTu) {
-            out.append(String.format("%s %d%n", tu, demTu.get(tu)));
+            out.append(tu).append(' ').append(demTu.get(tu)).append('\n');
         }
         System.out.print(out);
     }
