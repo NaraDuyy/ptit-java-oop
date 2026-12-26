@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thi thử INT1332</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--nen:#f4f5f7;--giay:#fff;--chu:#1c2430;--mo:#5d6878;--ke:#d9dee6;--chinh:#b3202c;--chinh2:#fbecee;--dung:#19734a;--dung2:#e4f4ec;--sai:#b3202c;--sai2:#fbe9ea;--cho:#8a5a00;--cho2:#fdf2da;--code:#fbfcfd;--tu:#8b1a8b;--chuoi:#19734a;--chu-thich:#78828f;--so:#1f5fbf}
+@media(prefers-color-scheme:dark){:root{--nen:#14181e;--giay:#1c222a;--chu:#e4e8ee;--mo:#9aa6b5;--ke:#323b47;--chinh:#f07178;--chinh2:#3a2227;--dung:#6fd0a0;--dung2:#1b3328;--sai:#f58a90;--sai2:#3a2227;--cho:#e9bd66;--cho2:#352c18;--code:#171c23;--tu:#d59be8;--chuoi:#8fd3a8;--chu-thich:#7f8b9a;--so:#86b6f5;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ke);background:var(--giay);border-radius:6px;padding:7px 14px}
+button:hover:not(:disabled){border-color:var(--mo)}
+button:disabled{opacity:.5;cursor:default}
+button.chinh{background:var(--chinh);border-color:var(--chinh);color:var(--giay);font-weight:600}
+:focus-visible{outline:2px solid var(--so);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+[hidden]{display:none!important}
+/* Trang chu */
+#nha{max-width:1080px;margin:0 auto;padding:36px 20px 60px}
+#nha h1{font-size:28px}
+#nha .gt{color:var(--mo);max-width:68ch;margin:8px 0 20px}
+.hang{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h2.muc{font-size:20px;margin-top:34px}
+#nha .muc+.gt{margin-bottom:0}
+.luoi{margin-top:14px}
+#tk{color:var(--mo);margin-left:auto}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.the{text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border-radius:8px;min-height:96px}
+.the b{font-size:17px}
+.the span{color:var(--mo);font-size:13.5px}
+.the .diem{font-weight:600;color:var(--dung);font-size:14px}
+.the .dang{font-weight:600;color:var(--cho);font-size:14px}
+/* Trang thi */
+#thi{height:100%;display:flex;flex-direction:column}
+#dau{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--giay);border-bottom:1px solid var(--ke)}
+#dau h2{font-size:17px;white-space:nowrap}
+#gio{margin-left:auto;font:600 19px Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gio.gap{color:var(--sai)}
+#cau{display:flex;gap:6px;overflow-x:auto}
+#cau button{padding:5px 12px;white-space:nowrap}
+#cau button[aria-selected=true]{border-color:var(--chinh);background:var(--chinh2);color:var(--chinh);font-weight:600}
+#cau small{font-size:12px;margin-left:5px}
+.t-ok{color:var(--dung)}.t-1{color:var(--cho)}.t-0{color:var(--sai)}
+#than{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+#de{overflow:auto;padding:20px 24px 48px;background:var(--giay);border-right:1px solid var(--ke)}
+#de h2{font-size:20px;margin:4px 0 2px}
+#de h3{font-size:16px;margin:20px 0 6px}
+#de h4{font-size:13.5px;margin:12px 0 4px;color:var(--mo)}
+#de p{margin:8px 0}#de ul,#de ol{margin:8px 0;padding-left:24px}#de li.con{margin-left:20px}
+.dang5{color:var(--mo);font-size:14px}
+.kho{color:var(--cho);font-weight:600}
+.luu{margin:12px 0;padding:10px 14px;border-radius:6px;background:var(--cho2);color:var(--chu);font-size:14.5px}
+pre{margin:0;padding:10px 12px;background:var(--code);border:1px solid var(--ke);border-radius:6px;overflow:auto;font:13.5px/1.5 Consolas,monospace;tab-size:4}
+code{font:13.5px Consolas,monospace;background:var(--nen);padding:1px 5px;border-radius:4px}
+.bang{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--ke);padding:5px 10px;text-align:left}th{background:var(--nen)}
+#phai{display:flex;flex-direction:column;min-width:0;min-height:0}
+#soan{flex:1 1 60%;min-height:140px;position:relative;overflow:auto;background:var(--code);display:flex}
+#dong{flex:none;padding:12px 8px 40px 12px;text-align:right;color:var(--chu-thich);font:14px/21px Consolas,monospace;user-select:none;white-space:pre;height:max-content;min-width:44px}
+#o{position:relative;flex:1 0 auto;height:max-content;min-height:100%}
+#mau,#code{margin:0;border:0;padding:12px 16px 40px 6px;font:14px/21px Consolas,monospace;white-space:pre;tab-size:4;background:none;border-radius:0;letter-spacing:0}
+#mau{overflow:visible;pointer-events:none;min-height:100%;width:max-content;min-width:100%}
+#code{position:absolute;inset:0;width:100%;height:100%;resize:none;color:transparent;caret-color:var(--chu);overflow:hidden;outline:none}
+#code::selection{background:color-mix(in srgb,var(--so) 30%,transparent)}
+.k{color:var(--tu)}.s{color:var(--chuoi)}.c{color:var(--chu-thich)}.n{color:var(--so)}
+#nut{display:flex;gap:8px;align-items:center;padding:8px 14px;border-block:1px solid var(--ke);background:var(--giay);flex-wrap:wrap}
+#nut .xa{margin-left:auto;color:var(--mo);font-size:13.5px}
+#duoi{flex:1 1 40%;min-height:0;overflow:auto;padding:12px 14px;background:var(--giay)}
+#duoi textarea{width:100%;min-height:92px;resize:vertical;background:var(--code);border:1px solid var(--ke);border-radius:6px;padding:8px 10px;font:13.5px/1.5 Consolas,monospace}
+#duoi label{display:block;font-size:13.5px;color:var(--mo);margin:0 0 4px}
+.hai{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.kl{font-weight:600;font-size:16px;margin:0 0 8px}
+.o{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:5px;font:600 13px Consolas,monospace;background:var(--sai2);color:var(--sai)}
+.o.AC{background:var(--dung2);color:var(--dung)}
+details{margin:8px 0;border:1px solid var(--ke);border-radius:6px;padding:8px 12px}summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+dialog{border:1px solid var(--ke);border-radius:10px;background:var(--giay);color:var(--chu);max-width:460px;padding:22px 24px}
+dialog::backdrop{background:rgba(10,14,20,.5)}
+dialog h3{font-size:18px;margin-bottom:8px}dialog .hang{justify-content:flex-end;margin-top:18px}
+@media(max-width:900px){#thi{height:auto;min-height:100%}#than{display:block}#de{border-right:0}#soan{height:420px;flex:none}#dau{flex-wrap:wrap;position:sticky;top:0;z-index:2}#cau{order:3;width:100%}}
+</style>
+</head>
+<body>
+<main id="nha">
+  <h1>Thi thử INT1332 - Lập trình hướng đối tượng</h1>
+  <p class="gt">30 đề, mỗi đề 5 câu trong 60 phút, mỗi câu 2 điểm và thuộc một dạng: ngôn ngữ Java, hướng đối tượng cơ bản, Collection, kế thừa và đa hình, nhiều lớp thực thể. Bài làm được lưu trên trình duyệt này.</p>
+  <div class="hang"><button class="chinh" id="ngau">Làm đề ngẫu nhiên</button><span id="tk"></span></div>
+  <h2 class="muc">30 đề theo cấu trúc 5 dạng</h2>
+  <div class="luoi" id="ds"></div>
+  <h2 class="muc">Đề OOP D22-D23</h2>
+  <p class="gt">38 bài từ các contest và ngân hàng câu hỏi khóa D22-D23, đề viết lại cho gọn, test tự tạo. Mỗi đề 60 phút, 10 điểm chia đều cho các câu.</p>
+  <div class="luoi" id="ds2"></div>
+</main>
+<div id="thi" hidden>
+  <header id="dau">
+    <button id="ve">Danh sách đề</button><h2 id="tenDe"></h2>
+    <div id="cau" role="tablist"></div><span id="gio"></span><button id="ket" class="chinh"></button>
+  </header>
+  <div id="than">
+    <article id="de"></article>
+    <section id="phai">
+      <div id="soan"><div id="dong" aria-hidden="true"></div><div id="o"><pre id="mau" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code Java"></textarea></div></div>
+      <div id="nut"><button id="thu">Chạy thử</button><button id="nop" class="chinh">Nộp câu này</button><button id="giai" hidden>Xem lời giải</button><span class="xa" id="lan"></span></div>
+      <div id="duoi"></div>
+    </section>
+  </div>
+</div>
+<dialog id="hop"><h3 id="hopT"></h3><div id="hopN"></div><div class="hang"><button id="hopK">Quay lại</button><button id="hopC" class="chinh"></button></div></dialog>
+<p style="text-align:center;font-size:13px;opacity:.7">Code chạy ngay trong trình duyệt của bạn. <a href="https://cheerpj.com" rel="noopener">Built with CheerpJ</a></p>
+<script src="cham.js"></script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i), PHUT=60, DANG=['Ngôn ngữ Java','Hướng đối tượng cơ bản','Đối tượng và Collection','Kế thừa và đa hình','Nhiều lớp thực thể'];
+const TEN={AC:'Đúng',WA:'Sai kết quả',TLE:'Quá thời gian',RTE:'Lỗi khi chạy',OLE:'In ra quá nhiều'};
+const MAU=`import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n`;
+const MAUF=f=>`import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner sc = new Scanner(new File("${f}"));\n        \n    }\n}\n`;
+let D, so=-1, c=0, ban=0, hen;
+const esc=s=>String(s).replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]));
+const khoa=i=>'thithu.de.'+i;
+const doc=i=>{try{return JSON.parse(localStorage.getItem(khoa(i)))}catch(e){return null}};
+const luu=(i,b)=>{try{localStorage.setItem(khoa(i),JSON.stringify(b))}catch(e){hoi('Không lưu được bài','<p>Trình duyệt hết chỗ lưu. Hãy chép code ra NetBeans trước khi đóng trang.</p>','Đã hiểu')}};
+const bai=()=>doc(so), Q=()=>D.cau[D.de[so][c]];
+const diem1=x=>x&&x.tot?x.tot.d:0;
+const diem=b=>b.cau.reduce((s,x)=>s+diem1(x),0);
+const mx=()=>10/D.de[so].length, gonT=k=>k==='stdin'?'Dữ liệu nhập':k.endsWith('.bin')?'File '+k.slice(0,-4)+' (nhị phân, ghi dạng danh sách)':'File '+k;
+const so1=x=>String(Math.round(x*10)/10).replace('.',',');
+const het=b=>b.bd+PHUT*60000;
+
+async function goi(u,o){
+  const r=await mayCham(u,o);
+  if(!r.ok) throw new Error(await r.text()); return r;
+}
+const loiMang=e=>`<p class="kl t-0">Không gọi được máy chấm</p><p>${/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'Cửa sổ <code>chay.bat</code> có còn mở không? Mở lại rồi thử tiếp':'Chờ ít giây rồi thử lại'}, code của bạn vẫn còn đây.</p><pre>${esc(e.message)}</pre>`;
+
+function nha(){
+  clearInterval(hen); so=-1; location.hash=''; $('thi').hidden=true; $('nha').hidden=false; document.title='Thi thử INT1332';
+  let xong=0,tong=0;
+  const the=D.de.map((x,i)=>{
+    const b=doc(i); let t='<span>Chưa làm</span>';
+    if(b&&b.xong){xong++;tong+=diem(b);t=`<span class="diem">${so1(diem(b))}/10 điểm</span>`}
+    else if(b) t=`<span class="dang">${Date.now()<het(b)?'Đang làm, còn '+Math.ceil((het(b)-Date.now())/60000)+' phút':'Hết giờ, chờ chấm'}</span>`;
+    return `<button class="the" data-i="${i}"><b>${D.ten[i]}</b>${t}<span>${D.cau[x[0]].oopp?x.length+' câu':x.filter(q=>D.cau[q].kho).length+' câu nâng cao, '+x.filter(q=>D.cau[q].sao).length+' câu ⭐'}</span></button>`});
+  $('ds').innerHTML=the.slice(0,30).join(''); $('ds2').innerHTML=the.slice(30).join('');
+  $('tk').textContent=xong?`Đã làm ${xong}/${D.de.length} đề, trung bình ${so1(tong/xong)} điểm`:'Chưa làm đề nào';
+}
+function chon(i){
+  if(doc(i)) return mo(i);
+  hoi(D.ten[i],`<p>${D.de[i].length} câu, ${PHUT} phút. Đồng hồ chạy ngay khi bắt đầu và không dừng khi bạn đóng trang.</p>`,'Bắt đầu làm',()=>{
+    luu(i,{bd:Date.now(),xong:0,cau:D.de[i].map(()=>({code:null,tot:null,lan:0,nop:null}))}); mo(i)});
+}
+function mo(i){
+  so=i; c=0; location.hash='de'+(i+1); $('nha').hidden=true; $('thi').hidden=false; $('tenDe').textContent=D.ten[i]; document.title=D.ten[i]+' - Thi thử INT1332';
+  clearInterval(hen); hen=setInterval(dem,500); ve(); dem();
+}
+function dem(){
+  const b=bai(), g=$('gio'); if(!b) return;
+  if(b.xong){g.textContent=so1(diem(b))+'/10';g.className='';return}
+  const s=Math.max(0,Math.ceil((het(b)-Date.now())/1000)); g.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); g.className=s<300?'gap':'';
+  if(!s&&!ban) ketThuc(true);
+}
+function tab(){
+  const b=bai();
+  $('cau').innerHTML=b.cau.map((x,i)=>{const d=diem1(x);return `<button role="tab" aria-selected="${i===c}" data-c="${i}">Câu ${i+1}${x.lan?`<small class="${d>=mx()-1e-9?'t-ok':d>0?'t-1':'t-0'}">${so1(d)}đ</small>`:''}</button>`}).join('');
+  const x=b.cau[c]; $('lan').textContent=x.lan?`Đã nộp ${x.lan} lần, cao nhất ${so1(diem1(x))}/${so1(mx())} điểm`:'Chưa nộp';
+  $('ket').textContent=b.xong?'Làm lại đề':'Kết thúc bài thi'; $('ket').className=b.xong?'':'chinh'; $('giai').hidden=!b.xong; $('nop').textContent=b.xong?'Chấm lại (không tính điểm)':'Nộp câu này';
+}
+const MAUB=f=>`import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ObjectInputStream in = new ObjectInputStream(new FileInputStream("${f}"));\n        \n    }\n}\n`;
+function khung(){const f=Object.keys(Q().vao).filter(k=>k!=='stdin');return f.length&&f[0].endsWith('.bin')?MAUB(f[0].slice(0,-4)):f.length?MAUF(f[0]):MAU}
+function ve(){
+  const b=bai(), q=Q(), x=b.cau[c]; tab();
+  $('de').innerHTML=`<div class="dang5">${q.oopp?'Đề OOP D22-D23':`Dạng ${c+1}: ${DANG[c]}`} · ${q.ma}${q.sao?' ⭐':''}${q.kho?' · <span class="kho">nâng cao</span>':''}</div><h2>${esc(q.ten)}</h2>`+(c===3&&!q.oopp?'<div class="luu">Câu này phải dùng <b>kế thừa và đa hình</b>: một lớp cha, ít nhất 2 lớp con ghi đè phương thức của lớp cha. Đúng kết quả nhưng không dùng kế thừa chỉ được nửa số điểm.</div>':'')+q.de;
+  $('de').scrollTop=0; $('code').value=x.code==null?khung():x.code; to(); $('soan').scrollTop=0;
+  if(x.kq) hienKq(x.kq); else nhap();
+}
+function nhap(ra){
+  const v=Q().vao, k=Object.keys(v).filter(f=>f!=='stdin'||v[f]);
+  $('duoi').innerHTML='<div class="hai">'+k.map(f=>`<div><label for="v-${f}">${gonT(f)}</label><textarea id="v-${f}" data-f="${f}" spellcheck="false"></textarea></div>`).join('')+`<div id="kqt">${ra||'<label>Kết quả chạy thử</label><p>Sửa dữ liệu nếu muốn, rồi bấm Chạy thử (Ctrl+Enter).</p>'}</div></div>`;
+  $('duoi').querySelectorAll('textarea').forEach(t=>t.value=v[t.dataset.f]);
+}
+const ce=s=>`<p class="kl t-0">Lỗi biên dịch</p><pre>${esc(s)}</pre>`+(/\bvar\b|text block|is not supported in -source 8|not supported/i.test(s)?'<p>Máy chấm dùng Java 8 như hệ thống của trường, nên không có <code>var</code>, chuỗi <code>"""</code>, <code>record</code>.</p>':'');
+
+async function chayThu(){
+  if(ban) return; if(!$('kqt')) nhap(); const o={code:$('code').value,stdin:''};
+  $('duoi').querySelectorAll('textarea').forEach(t=>o[t.dataset.f==='stdin'?'stdin':'file:'+t.dataset.f]=t.value);
+  khoaNut(1); $('kqt').innerHTML='<label>Kết quả chạy thử</label><p>Đang chạy...</p>'; const o0=so+'/'+c;
+  try{
+    const r=await (await goi('/api/chay',o)).json(); if(o0===so+'/'+c&&$('kqt')) $('kqt').innerHTML=r.ce?ce(r.ce):`<label>Kết quả chạy thử (${r.ms} ms)${r.kq!=='AC'?` <b class="t-0">${TEN[r.kq]}</b>`:''}</label><pre>${esc(r.ra)||'(không in ra gì)'}</pre>`+(r.loi?`<label style="margin-top:8px">Thông báo lỗi</label><pre>${esc(r.loi)}</pre>`:'')+soVd(r,o);
+  }catch(e){if($('kqt')) $('kqt').innerHTML=loiMang(e)}
+  khoaNut(0);
+}
+const gonD=s=>s.split('\n').map(l=>l.trim().replace(/\s+/g,' ')).filter(Boolean).join('\n');
+function soVd(r,o){
+  const q=Q(), y=Object.entries(q.vao).every(([k,v])=>(o[k==='stdin'?k:'file:'+k]||'')===v||!v); if(!y||r.kq!=='AC') return '';
+  return gonD(r.ra)===gonD(q.ra)?'<p class="t-ok">Khớp với ví dụ trong đề.</p>':'<p class="t-0">Chưa khớp với ví dụ trong đề.</p>';
+}
+function khoaNut(x){ban=x;for(const i of ['thu','nop','ket'])$(i).disabled=!!x}
+
+async function nopCau(d,k){ // tra ve bai sau khi cham
+  const b0=doc(d), code=b0.cau[k].code; const r=await (await goi('/api/cham',{id:D.de[d][k],code})).json(), q=D.cau[D.de[d][k]];
+  if(q.oopp&&r.tests&&!r.lop) throw new Error('Máy chấm đang mở là bản cũ. Đóng cửa sổ chay.bat rồi mở lại, sau đó tải lại trang này.');
+  const b=doc(d), x=b.cau[k]; let diem=0;
+  if(r.tests){r.so=r.tests.filter(t=>t.kq==='AC').length;r.max=10/D.de[d].length;diem=r.max*r.so/r.tests.length;r.tk=k===3&&!q.oopp&&!r.keThua;r.tl=q.lop&&!r.lop.includes(q.lop)?q.lop:'';if(r.tk||r.tl)diem/=2}
+  r.d=diem; r.k=k; const i=(r.tests||[]).findIndex(t=>t.kq!=='AC'); (r.tests||[]).forEach((t,j)=>{if(j!==i){delete t.vao;delete t.dung;delete t.ra;delete t.loi}});
+  if(!b.xong){x.lan++;x.nop=code;if(!x.tot||diem>x.tot.d)x.tot={d:diem}}
+  x.kq=r; luu(d,b); return r;
+}
+async function nop(){
+  if(ban) return; ghi(); khoaNut(1); $('duoi').innerHTML='<p class="kl">Đang chấm...</p>'; const d=so,k=c;
+  try{const r=await nopCau(d,k); if(d===so){tab();if(k===c)hienKq(r)}}catch(e){if(d===so&&k===c)$('duoi').innerHTML=loiMang(e)}
+  khoaNut(0);
+}
+function hienKq(r){
+  if(r.ce){$('duoi').innerHTML=ce(r.ce)+veNhap();return}
+  const n=r.tests.length, xong=bai().xong, i=r.tests.findIndex(t=>t.kq!=='AC'), t=r.tests[i];
+  let h=`<p class="kl ${r.so===n&&!r.tk&&!r.tl?'t-ok':r.so?'t-1':'t-0'}">Đúng ${r.so}/${n} test, ${so1(r.d)}/${so1(r.max||2)} điểm</p><div>`+r.tests.map((t,j)=>`<span class="o ${t.kq}" title="${TEN[t.kq]}, ${t.ms} ms">${j+1} ${t.kq}</span>`).join('')+'</div>';
+  if(r.tl) h+=`<div class="luu">Đề yêu cầu khai báo lớp tên là <code>${esc(r.tl)}</code> nhưng chưa thấy trong code nên chỉ được nửa số điểm.</div>`;
+  if(r.tk) h+='<div class="luu">Chưa thấy kế thừa và đa hình trong code nên chỉ được nửa số điểm. Cần một lớp cha (<code>abstract</code>) và ít nhất 2 lớp con <code>extends</code> lớp đó, có <code>@Override</code>.</div>';
+  if(t){
+    h+=`<p>Test ${i+1}: <b>${TEN[t.kq]}</b>. `+(t.kq==='WA'&&!xong?'Dữ liệu test sai chỉ xem được sau khi kết thúc bài thi, giống lúc thi thật.':'')+'</p>';
+    if(t.loi&&t.kq==='RTE') h+=`<pre>${esc(t.loi)}</pre>`;
+    if(xong) h+=`<details open><summary>Xem test ${i+1}</summary><div class="hai"><div><label>Dữ liệu vào</label><pre>${esc(t.vao)}</pre></div><div><label>Kết quả đúng</label><pre>${esc(t.dung)}</pre></div><div><label>Kết quả của bạn</label><pre>${esc(t.ra)||'(trống)'}</pre></div></div></details>`;
+  }
+  $('duoi').innerHTML=h+veNhap();
+}
+const veNhap=()=>'<p><button data-nhap>Về phần chạy thử</button></p>';
+
+const sua=x=>x.code!=null&&x.code!==x.nop;
+async function ketThuc(tu){
+  if(ban) return; ghi(); khoaNut(1); const d=so; let b=doc(d); const ds=b.cau.map((x,k)=>sua(x)?k:-1).filter(k=>k>=0);
+  hoi('Đang chấm bài','<p>Chấm nốt các câu chưa nộp...</p>');
+  try{for(const k of ds) await nopCau(d,k)}
+  catch(e){khoaNut(0);if(tu){clearInterval(hen)}hoi('Chưa chấm được',loiMang(e),'Thử lại',()=>{hen=setInterval(dem,500);ketThuc(tu)});return}
+  b=doc(d); b.xong=Date.now(); luu(d,b); khoaNut(0); if(so!==d){$('hop').close();return} ve(); dem();
+  hoi(`${tu?'Hết giờ. ':''}${D.ten[d]}: ${so1(diem(b))}/10 điểm`,'<div class="bang"><table><tr><th>Câu</th><th>Nội dung</th><th>Điểm</th></tr>'+b.cau.map((x,i)=>`<tr><td>${i+1}</td><td>${D.cau[D.de[d][i]].oopp?esc(D.cau[D.de[d][i]].ten):DANG[i]}</td><td>${so1(diem1(x))}/${so1(mx())}</td></tr>`).join('')+'</table></div><p>Giờ bạn xem được lời giải và dữ liệu của test sai ở từng câu.</p>','Xem lại bài');
+}
+function hoi(t,n,nut,f){
+  $('hopT').textContent=t; $('hopN').innerHTML=n; $('hopC').hidden=!nut; $('hopC').textContent=nut||''; $('hopK').hidden=!f;
+  $('hopC').onclick=()=>{$('hop').close();if(f)f()}; if(!$('hop').open) $('hop').showModal();
+}
+$('hopK').onclick=()=>$('hop').close();
+$('hop').addEventListener('cancel',e=>{if($('hopC').hidden)e.preventDefault()});
+
+// Soan code
+const TU=/(\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|\b(abstract|boolean|break|byte|case|catch|char|class|continue|default|do|double|else|enum|extends|final|finally|float|for|if|implements|import|instanceof|int|interface|long|new|null|package|private|protected|public|return|short|static|super|switch|this|throw|throws|true|false|try|void|while)\b|\b(\d[\w.]*)/g;
+function to(){
+  const s=$('code').value; let o='',p=0;
+  for(const m of s.matchAll(TU)){o+=esc(s.slice(p,m.index))+`<span class="${m[1]?'c':m[2]?'s':m[3]?'k':'n'}">${esc(m[0])}</span>`;p=m.index+m[0].length}
+  $('mau').innerHTML=o+esc(s.slice(p))+'\n'; const n=s.split('\n').length; if($('dong').dataset.n!=n){$('dong').dataset.n=n;$('dong').textContent=Array.from({length:n},(_,i)=>i+1).join('\n')}
+}
+let hl; function ghi(){clearTimeout(hl);if(so<0)return;const b=bai(),s=$('code').value;if(s!==(b.cau[c].code==null?khung():b.cau[c].code)){b.cau[c].code=s;luu(so,b)}}
+$('code').addEventListener('input',()=>{to();clearTimeout(hl);hl=setTimeout(ghi,400)});
+const chen=s=>document.execCommand('insertText',false,s);
+$('code').addEventListener('keydown',e=>{
+  const t=e.target,a=t.selectionStart,z=t.selectionEnd,v=t.value;
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();chayThu()}
+  else if(e.key==='Tab'){
+    e.preventDefault(); const d=v.lastIndexOf('\n',a-1)+1;
+    if(a===z&&!e.shiftKey) chen('    ');
+    else{const s=v.slice(d,z),n=e.shiftKey?s.replace(/^ {1,4}/gm,''):s.replace(/^(?=.)/gm,'    ');t.setSelectionRange(d,z);if(n!==s)n?chen(n):document.execCommand('delete');t.setSelectionRange(a===z?Math.max(d,a-(s.length-n.length)):d,a===z?Math.max(d,a-(s.length-n.length)):d+n.length)}
+  }else if(e.key==='Enter'){
+    e.preventDefault(); const d=v.lastIndexOf('\n',a-1)+1, th=v.slice(d,a).match(/^ */)[0], mo=/\{\s*$/.test(v.slice(d,a));
+    if(mo&&v[z]==='}'){chen('\n'+th+'    \n'+th);t.selectionStart=t.selectionEnd=a+1+th.length+4}else chen('\n'+th+(mo?'    ':''));
+  }else if(e.key==='}'&&a===z){const d=v.lastIndexOf('\n',a-1)+1;if(/^ {4,}$/.test(v.slice(d,a))){const tr=v.slice(0,d-1),ln=tr.slice(tr.lastIndexOf('\n')+1);if(v.slice(d,a).length>=ln.match(/^ */)[0].length+(/\{\s*$/.test(ln)?4:0)&&ln.trim()){e.preventDefault();t.setSelectionRange(a-4,a);chen('}')}}}
+});
+// Nut
+$('ds').onclick=$('ds2').onclick=e=>{const b=e.target.closest('[data-i]');if(b)chon(+b.dataset.i)};
+$('ngau').onclick=()=>{let l=D.de.map((_,i)=>i).filter(i=>!doc(i));if(!l.length)l=D.de.map((_,i)=>i);chon(l[Math.random()*l.length|0])};
+$('cau').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&!ban){ghi();c=+b.dataset.c;ve()}};
+$('ve').onclick=()=>{if(ban)return;ghi();nha()};
+$('thu').onclick=chayThu; $('nop').onclick=nop;
+$('duoi').onclick=e=>{if(e.target.closest('[data-nhap]'))nhap()};
+$('giai').onclick=async()=>{const q=D.de[so][c];try{$('duoi').innerHTML=`<p class="kl">Lời giải mẫu ${esc(Q().ma)}</p><pre>${esc(await (await goi('/api/loigiai?id='+q)).text())}</pre>`+veNhap();$('duoi').scrollTop=0}catch(e){$('duoi').innerHTML=loiMang(e)}};
+$('ket').onclick=()=>{
+  const b=bai();
+  if(b.xong) return hoi('Làm lại đề này?','<p>Code và điểm cũ của đề này sẽ bị xóa.</p>','Xóa và làm lại',()=>{localStorage.removeItem(khoa(so));const i=so;nha();chon(i)});
+  ghi(); const x=bai().cau, m=x.map((y,i)=>!y.lan&&!sua(y)?i+1:0).filter(Boolean);
+  hoi('Kết thúc bài thi?',(m.length?`<p>Bạn chưa làm câu ${m.join(', ')}.</p>`:'')+'<p>Các câu có sửa code mà chưa nộp sẽ được chấm luôn.</p>','Kết thúc và chấm',()=>ketThuc(false));
+};
+addEventListener('beforeunload',ghi);
+fetch('de.json').then(r=>r.json()).then(d=>{D=d;const m=location.hash.match(/^#de(\d+)$/);if(m&&D.de[m[1]-1]&&doc(m[1]-1))mo(m[1]-1);else nha()}).catch(e=>{$('ds').innerHTML=loiMang(e)});
+</script>
+</body>
+</html>
