@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Java</title>
+<script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+<script>
+async function khoiDong() {
+  if (typeof cheerpjInit === 'undefined') throw new Error('Không tải được bộ chạy Java. Kiểm tra mạng rồi tải lại trang.');
+  const jar = '/app' + location.pathname.replace(/[^/]*$/, '') + 'hop.jar';
+  await cheerpjInit({version: 17, status: 'none', javaProperties: ['java.security.manager=allow', 'hop.jar=' + jar]});
+  const H = await (await cheerpjRunLibrary(jar)).Hop;
+  await H.dich('public class Main { public static void main(String[] a) { System.out.print(1); } }'); // lam nong trinh bien dich
+  await H.thu('', '', 10000);
+  return H;
+}
+</script>

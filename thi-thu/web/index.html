@@ -131,7 +131,7 @@ async function goi(u,o){
   const r=await fetch(u,o?{method:'POST',body:new URLSearchParams(o)}:undefined);
   if(!r.ok) throw new Error(await r.text()); return r;
 }
-const loiMang=e=>`<p class="kl t-0">Không gọi được máy chấm</p><p>Cửa sổ <code>chay.bat</code> có còn mở không? Mở lại rồi thử tiếp, code của bạn vẫn còn đây.</p><pre>${esc(e.message)}</pre>`;
+const loiMang=e=>`<p class="kl t-0">Không gọi được máy chấm</p><p>${/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'Cửa sổ <code>chay.bat</code> có còn mở không? Mở lại rồi thử tiếp':'Chờ ít giây rồi thử lại'}, code của bạn vẫn còn đây.</p><pre>${esc(e.message)}</pre>`;
 
 function nha(){
   clearInterval(hen); so=-1; location.hash=''; $('thi').hidden=true; $('nha').hidden=false; document.title='Thi thử INT1332';

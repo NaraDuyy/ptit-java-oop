@@ -138,6 +138,7 @@ public class May {
             if (!ok) {
                 b.loi = dc.getDiagnostics().stream().filter(d -> d.getKind() == Diagnostic.Kind.ERROR).limit(8)
                         .map(d -> "Dong " + d.getLineNumber() + ": " + d.getMessage(Locale.ENGLISH)).collect(Collectors.joining("\n"));
+                if (b.loi.isEmpty()) b.loi = "Trinh bien dich dung giua chung, co the do code qua nang.";
                 return b;
             }
         }
@@ -243,6 +244,19 @@ public class May {
         return m;
     }
 
+    /** So ket qua voi dap an, tra ve JSON cua mot test. Ban chay trong trinh duyet (trinh-duyet/Hop.java) dung chung ham nay. */
+    static String jsonTest(Kq k, String in, Map<String, String> f, String dung, boolean cx) {
+        if (k.loai.equals("AC") && !(cx ? chinhXac(k.out).equals(chinhXac(dung)) : chuan(k.out).equals(chuan(dung)))) k.loai = "WA";
+        StringBuilder r = new StringBuilder("{\"kq\":\"" + k.loai + "\",\"ms\":" + k.ms);
+        if (!k.loai.equals("AC")) {
+            StringBuilder vao = new StringBuilder(in);
+            for (Map.Entry<String, String> e : f.entrySet()) vao.append("--- ").append(e.getKey()).append(" ---\n").append(gon(e.getValue(), 3000)).append('\n');
+            r.append(",\"vao\":").append(js(gon(vao.toString(), 6000))).append(",\"dung\":").append(js(gon(dung, 4000)))
+             .append(",\"ra\":").append(js(gon(k.out, 4000))).append(",\"loi\":").append(js(gon(k.err, 2500)));
+        }
+        return r.append('}').toString();
+    }
+
     static String cham(Map<String, String> q) throws Exception {
         Path thu = bai(q.get("id")).resolve("tests");
         boolean cx = Files.exists(bai(q.get("id")).resolve("chinhxac"));
@@ -256,15 +270,7 @@ public class May {
                 String in = doc(t.resolve("stdin")), dung = doc(t.resolve("out"));
                 Map<String, String> f = file(t);
                 Kq k = chay(b, in, f);
-                if (k.loai.equals("AC") && !(cx ? chinhXac(k.out).equals(chinhXac(dung)) : chuan(k.out).equals(chuan(dung)))) k.loai = "WA";
-                StringBuilder r = new StringBuilder("{\"kq\":\"" + k.loai + "\",\"ms\":" + k.ms);
-                if (!k.loai.equals("AC")) {
-                    StringBuilder vao = new StringBuilder(in);
-                    for (Map.Entry<String, String> e : f.entrySet()) vao.append("--- ").append(e.getKey()).append(" ---\n").append(gon(e.getValue(), 3000)).append('\n');
-                    r.append(",\"vao\":").append(js(gon(vao.toString(), 6000))).append(",\"dung\":").append(js(gon(dung, 4000)))
-                     .append(",\"ra\":").append(js(gon(k.out, 4000))).append(",\"loi\":").append(js(gon(k.err, 2500)));
-                }
-                return r.append('}').toString();
+                return jsonTest(k, in, f, dung, cx);
             }));
             List<String> kq = new ArrayList<>();
             for (Future<String> f : fs) kq.add(f.get());
