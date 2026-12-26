@@ -1,0 +1,120 @@
+INT1300
+Xac suat thong ke
+Van dap truc tuyen + Bai tap lon
+INT1303
+Tin hoc co so 2
+Van dap truc tuyen + Van dap truc tuyen
+MUL1306
+Mang may tinh
+Trac nghiem + Van dap truc tuyen
+MUL1309
+Toan roi rac 1
+Thi viet + Bai tap lon
+MUL1312
+Mang may tinh
+Thi viet + Thi viet
+INT1315
+Lap trinh huong doi tuong
+Bai tap lon + Bai tap lon
+BAS1318
+Xac suat thong ke
+Trac nghiem + Thi viet
+BAS1321
+Kien truc may tinh
+Thi viet + Van dap truc tuyen
+BAS1324
+Nhap mon da phuong tien
+Van dap truc tuyen + Trac nghiem
+INT1327
+Co so du lieu
+Van dap truc tuyen + Bai tap lon
+INT1330
+Mang may tinh
+Thi viet + Thi viet
+MUL1333
+Mang may tinh
+Trac nghiem + Thi viet
+INT1336
+Nhap mon da phuong tien
+Trac nghiem + Van dap truc tuyen
+MUL1339
+Lap trinh huong doi tuong
+Thi viet + Van dap truc tuyen
+MUL1342
+Lap trinh huong doi tuong
+Trac nghiem + Trac nghiem
+MUL1345
+Tin hoc co so 2
+Van dap truc tuyen + Thi viet
+MUL1348
+Co so du lieu
+Van dap truc tuyen + Trac nghiem
+BAS1351
+Toan roi rac 1
+Van dap truc tuyen + Van dap truc tuyen
+BAS1354
+Ky nang thuyet trinh
+Bai tap lon + Thi viet
+INT1357
+Lap trinh huong doi tuong
+Bai tap lon + Van dap truc tuyen
+BAS1360
+Kien truc may tinh
+Bai tap lon + Van dap truc tuyen
+MUL1363
+Co so du lieu
+Van dap truc tuyen + Trac nghiem
+BAS1366
+Vat ly 2
+Trac nghiem + Bai tap lon
+MUL1369
+Xac suat thong ke
+Trac nghiem + Van dap truc tuyen
+MUL1372
+Mang may tinh
+Van dap truc tuyen + Bai tap lon
+BAS1375
+Xac suat thong ke
+Thi viet + Bai tap lon
+BAS1366
+Vat ly 2
+Van dap truc tuyen + Bai tap lon
+MUL1372
+Mang may tinh
+Van dap truc tuyen + Thi viet
+INT1327
+Co so du lieu
+Van dap truc tuyen + Thi viet
+BAS1321
+Kien truc may tinh
+Thi viet + Bai tap lon
+MUL1306
+Mang may tinh
+Thi viet + Bai tap lon
+BAS1354
+Ky nang thuyet trinh
+Trac nghiem + Van dap truc tuyen
+BAS1321
+Kien truc may tinh
+Bai tap lon + Thi viet
+INT1315
+Lap trinh huong doi tuong
+Trac nghiem + Bai tap lon
+MUL1306
+Mang may tinh
+Thi viet + Bai tap lon
+BAS1318
+Xac suat thong ke
+Thi viet + Thi viet
+BAS1354
+Ky nang thuyet trinh
+Van dap truc tuyen + Bai tap lon
+BAS1366
+Vat ly 2
+Thi viet + Bai tap lon
+INT1300
+Xac suat thong ke
+Bai tap lon + Bai tap lon
+MUL1339
+Lap trinh huong doi tuong
+Trac nghiem + Bai tap lon

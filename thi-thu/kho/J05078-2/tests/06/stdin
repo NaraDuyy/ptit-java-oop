@@ -1,0 +1,51 @@
+5
+KD Kinh doanh
+NS Nhan su
+KT Ky thuat
+HC Hanh chinh
+TC Tai chinh
+10
+B01KD
+Nguyen Thanh
+100
+20
+A04NS
+Nguyen Thanh
+103
+2
+C16KT
+Vu Tuan
+100
+20
+D01KD
+Do Thu Ha
+100
+20
+B15NS
+Vu Tuan
+56
+25
+D37NS
+Tran Thi Yen
+161
+2
+A16HC
+Bui Thi Trang
+110
+23
+A15KT
+Pham Minh Duc
+122
+6
+A03NS
+Pham Minh Duc
+100
+20
+C09NS
+Do Thu Ha
+100
+20
+3
+HC
+KT
+KD

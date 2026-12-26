@@ -1,0 +1,25 @@
+5
+INT1310 Mang may tinh
+INT1410 Tin hoc co so 2
+INT1320 Toan roi rac 1
+INT1505 Cau truc du lieu va giai thuat
+INT1856 Lap trinh huong doi tuong
+4
+GV01 Nguyen Van Trang
+GV02 Do Quang Trang
+GV03 Vu Thu Phuong
+GV04 Pham Minh Minh
+8
+GV04 INT1320 124.05
+GV02 INT1310 102.26
+GV01 INT1310 121.18
+GV02 INT1856 59.91
+GV03 INT1320 85.81
+GV01 INT1856 27.4
+GV01 INT1320 24.4
+GV02 INT1410 75.31
+4
+GV04
+GV03
+GV03
+GV11

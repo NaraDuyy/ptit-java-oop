@@ -1,0 +1,752 @@
+150
+INT1938
+3
+1
+Tran Dinh Que
+505-A2
+INT1105
+5
+5
+Le Thi Hoa
+307-A1
+INT1592
+7
+6
+Tran Dinh Que
+101-A2
+INT1938
+7
+2
+Bui Quang Huy
+102-A3
+INT1938
+7
+4
+Nguyen Trong Khanh
+408-A3
+INT1621
+2
+1
+Pham Minh Duc
+205-A3
+INT1105
+5
+2
+Pham Minh Duc
+207-A2
+INT1925
+6
+5
+Nguyen Hoang An
+101-A3
+INT1414
+7
+6
+Tran Dinh Que
+307-A1
+INT1764
+3
+2
+Hoang Lan
+305-A1
+INT1117
+4
+6
+Hoang Lan
+302-A2
+INT1105
+3
+4
+Bui Quang Huy
+409-A2
+INT1414
+5
+6
+Le Thi Hoa
+403-A3
+INT1414
+7
+5
+Do Thu Ha
+105-A1
+INT1764
+3
+6
+Pham Minh Duc
+303-A1
+INT1414
+7
+1
+Nguyen Hoang An
+203-A1
+INT1414
+2
+6
+Hoang Lan
+104-A2
+INT1621
+6
+2
+Nguyen Hoang An
+408-A1
+INT1938
+7
+6
+Tran Dinh Que
+303-A1
+INT1105
+2
+5
+Nguyen Hoang Anh
+305-A1
+INT1592
+5
+5
+Nguyen Trong Khanh
+303-A3
+INT1621
+5
+2
+Nguyen Trong Khanh
+302-A2
+INT1117
+7
+3
+Le Thi Hoa
+407-A2
+INT1356
+5
+6
+Do Thu Ha
+307-A1
+INT1592
+3
+6
+Nguyen Hoang An
+501-A3
+INT1938
+2
+5
+Nguyen Hoang An
+406-A2
+INT1356
+2
+6
+Hoang Lan
+501-A2
+INT1925
+3
+1
+Tran Dinh Que
+307-A1
+INT1117
+3
+4
+Bui Quang Huy
+102-A1
+INT1356
+2
+6
+Do Thu Ha
+507-A3
+INT1621
+6
+2
+Vu Tuan Anh
+103-A1
+INT1764
+7
+1
+Le Thi Hoa
+508-A1
+INT1925
+3
+2
+Do Thu Ha
+309-A3
+INT1592
+5
+2
+Vu Tuan Anh
+105-A2
+INT1621
+7
+4
+Hoang Lan
+201-A1
+INT1105
+2
+6
+Bui Quang Huy
+404-A3
+INT1356
+2
+6
+Vu Tuan Anh
+204-A2
+INT1764
+4
+2
+Vu Tuan Anh
+204-A3
+INT1764
+5
+2
+Pham Minh Duc
+102-A2
+INT1356
+2
+3
+Bui Quang Huy
+206-A1
+INT1117
+6
+3
+Do Thu Ha
+204-A3
+INT1414
+3
+3
+Nguyen Hoang Anh
+207-A2
+INT1105
+4
+5
+Bui Quang Huy
+307-A2
+INT1414
+4
+3
+Bui Quang Huy
+303-A3
+INT1117
+7
+2
+Vu Tuan Anh
+106-A2
+INT1621
+6
+2
+Nguyen Hoang An
+402-A2
+INT1621
+4
+1
+Tran Dinh Que
+106-A3
+INT1592
+7
+3
+Vu Tuan Anh
+208-A2
+INT1621
+5
+1
+Nguyen Hoang An
+201-A3
+INT1925
+7
+4
+Hoang Lan
+304-A1
+INT1414
+3
+1
+Hoang Lan
+505-A1
+INT1764
+5
+4
+Vu Tuan Anh
+108-A3
+INT1621
+4
+5
+Nguyen Hoang An
+509-A2
+INT1105
+3
+4
+Tran Dinh Que
+303-A2
+INT1105
+5
+4
+Nguyen Hoang An
+502-A2
+INT1414
+3
+6
+Vu Tuan Anh
+508-A1
+INT1621
+6
+3
+Nguyen Trong Khanh
+204-A2
+INT1592
+5
+2
+Nguyen Hoang An
+507-A1
+INT1105
+3
+6
+Le Thi Hoa
+408-A3
+INT1414
+7
+4
+Nguyen Hoang Anh
+204-A2
+INT1764
+3
+6
+Hoang Lan
+502-A2
+INT1356
+3
+1
+Tran Dinh Que
+101-A1
+INT1117
+6
+1
+Bui Quang Huy
+303-A3
+INT1925
+4
+4
+Hoang Lan
+104-A2
+INT1105
+2
+4
+Le Thi Hoa
+106-A2
+INT1592
+4
+4
+Nguyen Trong Khanh
+202-A1
+INT1925
+4
+6
+Bui Quang Huy
+307-A3
+INT1621
+4
+2
+Vu Tuan Anh
+104-A3
+INT1414
+3
+1
+Vu Tuan Anh
+205-A3
+INT1414
+2
+5
+Bui Quang Huy
+304-A1
+INT1356
+2
+1
+Pham Minh Duc
+405-A1
+INT1105
+3
+2
+Hoang Lan
+304-A2
+INT1592
+5
+6
+Vu Tuan Anh
+107-A1
+INT1592
+4
+5
+Nguyen Trong Khanh
+408-A3
+INT1938
+3
+3
+Pham Minh Duc
+104-A3
+INT1925
+6
+4
+Nguyen Trong Khanh
+105-A1
+INT1414
+7
+5
+Pham Minh Duc
+102-A1
+INT1117
+6
+1
+Nguyen Hoang Anh
+206-A2
+INT1592
+6
+4
+Pham Minh Duc
+501-A1
+INT1621
+7
+4
+Vu Tuan Anh
+104-A1
+INT1925
+3
+1
+Vu Tuan Anh
+207-A2
+INT1764
+2
+2
+Nguyen Hoang Anh
+209-A1
+INT1764
+2
+5
+Pham Minh Duc
+401-A3
+INT1938
+6
+1
+Tran Dinh Que
+401-A3
+INT1764
+6
+2
+Pham Minh Duc
+506-A1
+INT1105
+4
+4
+Vu Tuan Anh
+201-A2
+INT1117
+2
+1
+Vu Tuan Anh
+203-A3
+INT1938
+2
+6
+Hoang Lan
+305-A3
+INT1414
+4
+2
+Vu Tuan Anh
+307-A3
+INT1105
+5
+3
+Nguyen Hoang An
+106-A1
+INT1938
+3
+4
+Pham Minh Duc
+503-A1
+INT1938
+2
+3
+Nguyen Hoang Anh
+307-A2
+INT1621
+5
+6
+Bui Quang Huy
+309-A1
+INT1356
+3
+6
+Nguyen Hoang Anh
+505-A1
+INT1925
+2
+1
+Vu Tuan Anh
+204-A3
+INT1938
+5
+2
+Tran Dinh Que
+404-A1
+INT1925
+6
+1
+Le Thi Hoa
+101-A2
+INT1105
+3
+2
+Do Thu Ha
+107-A1
+INT1592
+6
+1
+Do Thu Ha
+108-A3
+INT1117
+5
+6
+Le Thi Hoa
+406-A2
+INT1938
+3
+3
+Nguyen Hoang Anh
+501-A1
+INT1925
+2
+2
+Pham Minh Duc
+405-A2
+INT1764
+2
+5
+Vu Tuan Anh
+406-A1
+INT1764
+6
+5
+Le Thi Hoa
+406-A1
+INT1356
+5
+2
+Nguyen Hoang Anh
+505-A2
+INT1117
+2
+5
+Pham Minh Duc
+306-A3
+INT1105
+6
+5
+Bui Quang Huy
+209-A1
+INT1925
+7
+4
+Le Thi Hoa
+201-A1
+INT1117
+5
+1
+Tran Dinh Que
+206-A3
+INT1117
+6
+2
+Nguyen Hoang An
+204-A2
+INT1117
+4
+2
+Vu Tuan Anh
+206-A1
+INT1938
+6
+2
+Hoang Lan
+204-A3
+INT1938
+4
+5
+Nguyen Trong Khanh
+106-A3
+INT1356
+6
+5
+Do Thu Ha
+407-A2
+INT1938
+5
+3
+Nguyen Trong Khanh
+102-A3
+INT1117
+5
+3
+Le Thi Hoa
+209-A2
+INT1414
+5
+1
+Nguyen Hoang An
+509-A2
+INT1117
+3
+2
+Nguyen Hoang An
+302-A2
+INT1938
+2
+1
+Vu Tuan Anh
+302-A3
+INT1414
+4
+4
+Bui Quang Huy
+106-A3
+INT1621
+7
+6
+Nguyen Trong Khanh
+206-A2
+INT1621
+6
+3
+Pham Minh Duc
+407-A3
+INT1105
+6
+4
+Bui Quang Huy
+301-A3
+INT1117
+4
+6
+Nguyen Trong Khanh
+103-A1
+INT1117
+4
+5
+Hoang Lan
+302-A2
+INT1764
+4
+4
+Vu Tuan Anh
+207-A2
+INT1592
+2
+6
+Vu Tuan Anh
+309-A3
+INT1356
+7
+5
+Do Thu Ha
+503-A2
+INT1356
+2
+5
+Vu Tuan Anh
+205-A3
+INT1414
+4
+4
+Pham Minh Duc
+505-A1
+INT1592
+3
+4
+Le Thi Hoa
+305-A2
+INT1621
+2
+1
+Pham Minh Duc
+101-A3
+INT1938
+2
+4
+Nguyen Hoang Anh
+507-A1
+INT1592
+2
+6
+Hoang Lan
+107-A3
+INT1356
+6
+6
+Nguyen Hoang An
+301-A1
+INT1592
+3
+3
+Vu Tuan Anh
+506-A2
+INT1621
+5
+4
+Nguyen Hoang Anh
+408-A2
+INT1621
+5
+6
+Nguyen Hoang Anh
+209-A1
+INT1105
+3
+5
+Le Thi Hoa
+102-A1
+INT1764
+6
+4
+Tran Dinh Que
+105-A1
+INT1592
+5
+1
+Tran Dinh Que
+504-A3
+INT1414
+6
+1
+Do Thu Ha
+408-A2
+INT1925
+6
+2
+Do Thu Ha
+308-A3
+INT1938
+3
+6
+Nguyen Hoang An
+208-A1
+INT1938
+6
+5
+Pham Minh Duc
+509-A1
+INT1592
+3
+4
+Vu Tuan Anh
+109-A2
+INT1105
+4
+5
+Bui Quang Huy
+404-A3
+INT1592
+7
+4
+Hoang Lan
+204-A1
+INT1938
+2
+3
+Do Thu Ha
+508-A1
+INT1925
+3
+1
+Bui Quang Huy
+205-A1
+Le Thi Hoa

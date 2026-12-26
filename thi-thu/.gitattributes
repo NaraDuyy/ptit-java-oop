@@ -1,0 +1,6 @@
+# Giu nguyen xuong dong cua bo test va website
+kho/** -text
+web/** -text
+nguon/** text eol=lf
+May.java text eol=lf
+chay.bat text eol=crlf

@@ -1,0 +1,61 @@
+BANG DIEM lop D15CQCN03-B:
+B15DCCN553 Ngo Duc Vien INT1141 Toan roi rac 1 8.4
+B15DCCN897 Do Ngoc Ha INT1141 Toan roi rac 1 4.6
+B15DCCN906 Hoang Trong Linh INT1141 Toan roi rac 1 9.2
+B15DCCN553 Ngo Duc Vien INT1343 Cau truc du lieu 4
+B15DCCN897 Do Ngoc Ha INT1343 Cau truc du lieu 7.4
+B15DCCN906 Hoang Trong Linh INT1343 Cau truc du lieu 3.9
+B15DCCN553 Ngo Duc Vien INT1368 Mang may tinh 7.4
+B15DCCN897 Do Ngoc Ha INT1368 Mang may tinh 0.4
+B15DCCN906 Hoang Trong Linh INT1368 Mang may tinh 6.2
+B15DCCN553 Ngo Duc Vien INT1579 Lap trinh huong doi tuong 8.9
+B15DCCN897 Do Ngoc Ha INT1579 Lap trinh huong doi tuong 4.1
+B15DCCN906 Hoang Trong Linh INT1579 Lap trinh huong doi tuong 5.6
+B15DCCN553 Ngo Duc Vien INT1861 Ky nang tao lap Van ban 9.5
+B15DCCN897 Do Ngoc Ha INT1861 Ky nang tao lap Van ban 9.1
+B15DCCN906 Hoang Trong Linh INT1861 Ky nang tao lap Van ban 4.7
+TIN CHI TICH LUY:
+B15DCCN553 Ngo Duc Vien 19
+B15DCCN897 Do Ngoc Ha 14
+B15DCCN906 Hoang Trong Linh 14
+BANG DIEM lop D15CQCN02-B:
+B15DCAT155 Pham Thi Ha INT1141 Toan roi rac 1 3.5
+B15DCCN131 Nguyen Van Khanh INT1141 Toan roi rac 1 1.9
+B15DCCN412 Do Thanh Khanh INT1141 Toan roi rac 1 5.9
+B15DCCN899 Ngo Duc Binh INT1141 Toan roi rac 1 9.3
+B15DCKT105 Tran Van Thang INT1141 Toan roi rac 1 6.1
+B15DCKT118 Tran Thanh Khanh INT1141 Toan roi rac 1 4.1
+B15DCKT685 Do Van An INT1141 Toan roi rac 1 7.1
+B15DCCN412 Do Thanh Khanh INT1343 Cau truc du lieu 4.2
+B15DCCN899 Ngo Duc Binh INT1343 Cau truc du lieu 6.3
+B15DCKT105 Tran Van Thang INT1343 Cau truc du lieu 7.1
+B15DCKT118 Tran Thanh Khanh INT1343 Cau truc du lieu 0.5
+B15DCKT685 Do Van An INT1343 Cau truc du lieu 5.6
+B15DCAT155 Pham Thi Ha INT1368 Mang may tinh 7.5
+B15DCCN131 Nguyen Van Khanh INT1368 Mang may tinh 6.8
+B15DCCN158 Tran Thi Thang INT1368 Mang may tinh 9.8
+B15DCCN412 Do Thanh Khanh INT1368 Mang may tinh 7.1
+B15DCCN899 Ngo Duc Binh INT1368 Mang may tinh 5.7
+B15DCKT105 Tran Van Thang INT1368 Mang may tinh 3.6
+B15DCKT118 Tran Thanh Khanh INT1368 Mang may tinh 8.7
+B15DCKT685 Do Van An INT1368 Mang may tinh 6.5
+B15DCAT155 Pham Thi Ha INT1579 Lap trinh huong doi tuong 9.7
+B15DCCN131 Nguyen Van Khanh INT1579 Lap trinh huong doi tuong 9.7
+B15DCCN158 Tran Thi Thang INT1579 Lap trinh huong doi tuong 0.2
+B15DCCN412 Do Thanh Khanh INT1579 Lap trinh huong doi tuong 6.2
+B15DCCN899 Ngo Duc Binh INT1579 Lap trinh huong doi tuong 6.7
+B15DCKT105 Tran Van Thang INT1579 Lap trinh huong doi tuong 9.3
+B15DCKT685 Do Van An INT1579 Lap trinh huong doi tuong 6.9
+B15DCAT155 Pham Thi Ha INT1861 Ky nang tao lap Van ban 5.9
+B15DCCN131 Nguyen Van Khanh INT1861 Ky nang tao lap Van ban 6.6
+B15DCCN899 Ngo Duc Binh INT1861 Ky nang tao lap Van ban 9.4
+B15DCKT105 Tran Van Thang INT1861 Ky nang tao lap Van ban 3.4
+TIN CHI TICH LUY:
+B15DCCN899 Ngo Duc Binh 19
+B15DCCN412 Do Thanh Khanh 16
+B15DCKT685 Do Van An 16
+B15DCAT155 Pham Thi Ha 11
+B15DCCN131 Nguyen Van Khanh 11
+B15DCKT105 Tran Van Thang 11
+B15DCKT118 Tran Thanh Khanh 8
+B15DCCN158 Tran Thi Thang 5

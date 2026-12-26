@@ -1,0 +1,220 @@
+BANG DIEM lop D15CQKT01-B:
+B15DCAT220 Hoang Duc Ha INT1302 Cau truc du lieu 0.2
+B15DCAT329 Le Minh Thang INT1302 Cau truc du lieu 5.3
+B15DCAT376 Nguyen Thi Vien INT1302 Cau truc du lieu 3.3
+B15DCAT694 Pham Thi Binh INT1302 Cau truc du lieu 9.7
+B15DCAT948 Vu Duc Linh INT1302 Cau truc du lieu 6.2
+B15DCCN059 Pham Van An INT1302 Cau truc du lieu 7.4
+B15DCCN529 Hoang Thanh Vien INT1302 Cau truc du lieu 9
+B15DCCN636 Do Van Vien INT1302 Cau truc du lieu 7.5
+B15DCKT496 Le Duc Binh INT1302 Cau truc du lieu 5.5
+B15DCKT525 Do Van An INT1302 Cau truc du lieu 1.8
+B15DCKT551 Tran Duc Vien INT1302 Cau truc du lieu 4.4
+B15DCKT840 Hoang Trong Tung INT1302 Cau truc du lieu 6.9
+B15DCAT220 Hoang Duc Ha INT1314 Ky nang tao lap Van ban 4.2
+B15DCAT329 Le Minh Thang INT1314 Ky nang tao lap Van ban 3.2
+B15DCAT376 Nguyen Thi Vien INT1314 Ky nang tao lap Van ban 3.9
+B15DCAT495 Vu Ngoc Vien INT1314 Ky nang tao lap Van ban 4.7
+B15DCAT948 Vu Duc Linh INT1314 Ky nang tao lap Van ban 2.8
+B15DCCN059 Pham Van An INT1314 Ky nang tao lap Van ban 7.3
+B15DCCN529 Hoang Thanh Vien INT1314 Ky nang tao lap Van ban 1.9
+B15DCCN617 Pham Thi Tung INT1314 Ky nang tao lap Van ban 3.8
+B15DCKT496 Le Duc Binh INT1314 Ky nang tao lap Van ban 3
+B15DCKT551 Tran Duc Vien INT1314 Ky nang tao lap Van ban 1.9
+B15DCKT840 Hoang Trong Tung INT1314 Ky nang tao lap Van ban 9.4
+B15DCAT220 Hoang Duc Ha INT1381 Mang may tinh 7.1
+B15DCAT329 Le Minh Thang INT1381 Mang may tinh 10
+B15DCAT376 Nguyen Thi Vien INT1381 Mang may tinh 6.7
+B15DCAT495 Vu Ngoc Vien INT1381 Mang may tinh 8
+B15DCAT694 Pham Thi Binh INT1381 Mang may tinh 7.3
+B15DCAT738 Le Van An INT1381 Mang may tinh 9.6
+B15DCAT948 Vu Duc Linh INT1381 Mang may tinh 8.4
+B15DCCN059 Pham Van An INT1381 Mang may tinh 6.2
+B15DCCN617 Pham Thi Tung INT1381 Mang may tinh 10
+B15DCCN636 Do Van Vien INT1381 Mang may tinh 6.4
+B15DCKT496 Le Duc Binh INT1381 Mang may tinh 4.7
+B15DCKT551 Tran Duc Vien INT1381 Mang may tinh 3
+B15DCKT840 Hoang Trong Tung INT1381 Mang may tinh 5.6
+B15DCAT220 Hoang Duc Ha INT1404 Lap trinh huong doi tuong 3.3
+B15DCAT329 Le Minh Thang INT1404 Lap trinh huong doi tuong 8.6
+B15DCAT376 Nguyen Thi Vien INT1404 Lap trinh huong doi tuong 8.6
+B15DCAT495 Vu Ngoc Vien INT1404 Lap trinh huong doi tuong 4
+B15DCAT694 Pham Thi Binh INT1404 Lap trinh huong doi tuong 8.1
+B15DCAT738 Le Van An INT1404 Lap trinh huong doi tuong 3.2
+B15DCAT948 Vu Duc Linh INT1404 Lap trinh huong doi tuong 3.9
+B15DCCN059 Pham Van An INT1404 Lap trinh huong doi tuong 6.6
+B15DCCN529 Hoang Thanh Vien INT1404 Lap trinh huong doi tuong 5.6
+B15DCCN617 Pham Thi Tung INT1404 Lap trinh huong doi tuong 3.1
+B15DCCN636 Do Van Vien INT1404 Lap trinh huong doi tuong 6.8
+B15DCKT496 Le Duc Binh INT1404 Lap trinh huong doi tuong 4.2
+B15DCKT525 Do Van An INT1404 Lap trinh huong doi tuong 4
+B15DCKT551 Tran Duc Vien INT1404 Lap trinh huong doi tuong 8.9
+B15DCKT840 Hoang Trong Tung INT1404 Lap trinh huong doi tuong 3.5
+B15DCAT220 Hoang Duc Ha INT1589 Giai tich 1 3.1
+B15DCAT329 Le Minh Thang INT1589 Giai tich 1 3.8
+B15DCAT495 Vu Ngoc Vien INT1589 Giai tich 1 3.3
+B15DCAT694 Pham Thi Binh INT1589 Giai tich 1 9.8
+B15DCCN059 Pham Van An INT1589 Giai tich 1 5.8
+B15DCCN529 Hoang Thanh Vien INT1589 Giai tich 1 5.7
+B15DCCN617 Pham Thi Tung INT1589 Giai tich 1 5.9
+B15DCKT496 Le Duc Binh INT1589 Giai tich 1 6.7
+B15DCKT525 Do Van An INT1589 Giai tich 1 8.2
+B15DCKT551 Tran Duc Vien INT1589 Giai tich 1 9.6
+B15DCKT840 Hoang Trong Tung INT1589 Giai tich 1 8.8
+B15DCAT220 Hoang Duc Ha INT1893 Co so du lieu 1.6
+B15DCAT329 Le Minh Thang INT1893 Co so du lieu 9.5
+B15DCAT495 Vu Ngoc Vien INT1893 Co so du lieu 3.7
+B15DCAT694 Pham Thi Binh INT1893 Co so du lieu 2.2
+B15DCAT738 Le Van An INT1893 Co so du lieu 3.4
+B15DCAT948 Vu Duc Linh INT1893 Co so du lieu 6.5
+B15DCCN529 Hoang Thanh Vien INT1893 Co so du lieu 6.1
+B15DCCN617 Pham Thi Tung INT1893 Co so du lieu 9.1
+B15DCCN636 Do Van Vien INT1893 Co so du lieu 10
+B15DCKT496 Le Duc Binh INT1893 Co so du lieu 8.8
+B15DCKT525 Do Van An INT1893 Co so du lieu 5.6
+B15DCKT551 Tran Duc Vien INT1893 Co so du lieu 3.4
+B15DCKT840 Hoang Trong Tung INT1893 Co so du lieu 3.9
+TIN CHI TICH LUY:
+B15DCCN059 Pham Van An 18
+B15DCKT496 Le Duc Binh 18
+B15DCKT840 Hoang Trong Tung 17
+B15DCAT329 Le Minh Thang 15
+B15DCCN636 Do Van Vien 15
+B15DCAT948 Vu Duc Linh 14
+B15DCCN617 Pham Thi Tung 14
+B15DCAT694 Pham Thi Binh 13
+B15DCAT495 Vu Ngoc Vien 12
+B15DCCN529 Hoang Thanh Vien 12
+B15DCAT220 Hoang Duc Ha 11
+B15DCKT525 Do Van An 9
+B15DCAT376 Nguyen Thi Vien 7
+B15DCKT551 Tran Duc Vien 7
+B15DCAT738 Le Van An 6
+B15DCAT227 Tran Duc Binh 0
+B15DCCN416 Vu Thi An 0
+BANG DIEM lop D15CQAT02-B:
+B15DCCN483 Do Thi Thang INT1302 Cau truc du lieu 7.9
+B15DCCN982 Le Thanh An INT1302 Cau truc du lieu 4.9
+B15DCKT039 Le Trong Linh INT1302 Cau truc du lieu 3.3
+B15DCKT173 Ngo Duc Linh INT1302 Cau truc du lieu 6.4
+B15DCKT750 Tran Trong Vien INT1302 Cau truc du lieu 3.5
+B15DCKT829 Hoang Trong Khanh INT1302 Cau truc du lieu 8
+B15DCAT203 Do Thi Linh INT1314 Ky nang tao lap Van ban 4
+B15DCAT519 Do Duc Thang INT1314 Ky nang tao lap Van ban 6.2
+B15DCCN483 Do Thi Thang INT1314 Ky nang tao lap Van ban 1.7
+B15DCCN982 Le Thanh An INT1314 Ky nang tao lap Van ban 9
+B15DCCN996 Vu Van Vien INT1314 Ky nang tao lap Van ban 6.7
+B15DCKT039 Le Trong Linh INT1314 Ky nang tao lap Van ban 3.2
+B15DCKT173 Ngo Duc Linh INT1314 Ky nang tao lap Van ban 1.6
+B15DCKT228 Tran Trong Khanh INT1314 Ky nang tao lap Van ban 3.2
+B15DCKT750 Tran Trong Vien INT1314 Ky nang tao lap Van ban 8.5
+B15DCKT829 Hoang Trong Khanh INT1314 Ky nang tao lap Van ban 6.8
+B15DCAT093 Vu Ngoc Tung INT1381 Mang may tinh 9.3
+B15DCAT203 Do Thi Linh INT1381 Mang may tinh 7.1
+B15DCAT519 Do Duc Thang INT1381 Mang may tinh 2
+B15DCCN483 Do Thi Thang INT1381 Mang may tinh 9.1
+B15DCCN982 Le Thanh An INT1381 Mang may tinh 8.3
+B15DCCN996 Vu Van Vien INT1381 Mang may tinh 9.6
+B15DCKT039 Le Trong Linh INT1381 Mang may tinh 3.7
+B15DCKT173 Ngo Duc Linh INT1381 Mang may tinh 8.9
+B15DCKT228 Tran Trong Khanh INT1381 Mang may tinh 4.3
+B15DCKT829 Hoang Trong Khanh INT1381 Mang may tinh 5
+B15DCAT093 Vu Ngoc Tung INT1404 Lap trinh huong doi tuong 1.8
+B15DCAT203 Do Thi Linh INT1404 Lap trinh huong doi tuong 6.1
+B15DCCN483 Do Thi Thang INT1404 Lap trinh huong doi tuong 9.8
+B15DCCN982 Le Thanh An INT1404 Lap trinh huong doi tuong 6
+B15DCCN996 Vu Van Vien INT1404 Lap trinh huong doi tuong 6.9
+B15DCKT039 Le Trong Linh INT1404 Lap trinh huong doi tuong 4
+B15DCKT173 Ngo Duc Linh INT1404 Lap trinh huong doi tuong 9.1
+B15DCKT750 Tran Trong Vien INT1404 Lap trinh huong doi tuong 3
+B15DCAT093 Vu Ngoc Tung INT1589 Giai tich 1 8
+B15DCAT203 Do Thi Linh INT1589 Giai tich 1 6.6
+B15DCAT519 Do Duc Thang INT1589 Giai tich 1 4.2
+B15DCCN483 Do Thi Thang INT1589 Giai tich 1 7.9
+B15DCCN982 Le Thanh An INT1589 Giai tich 1 8.4
+B15DCCN996 Vu Van Vien INT1589 Giai tich 1 9.8
+B15DCKT173 Ngo Duc Linh INT1589 Giai tich 1 7.3
+B15DCKT228 Tran Trong Khanh INT1589 Giai tich 1 6.3
+B15DCKT829 Hoang Trong Khanh INT1589 Giai tich 1 8.7
+B15DCAT093 Vu Ngoc Tung INT1893 Co so du lieu 7.9
+B15DCAT203 Do Thi Linh INT1893 Co so du lieu 1.5
+B15DCAT519 Do Duc Thang INT1893 Co so du lieu 8.9
+B15DCCN483 Do Thi Thang INT1893 Co so du lieu 9.1
+B15DCCN982 Le Thanh An INT1893 Co so du lieu 7.6
+B15DCCN996 Vu Van Vien INT1893 Co so du lieu 1.9
+B15DCKT039 Le Trong Linh INT1893 Co so du lieu 3.6
+B15DCKT173 Ngo Duc Linh INT1893 Co so du lieu 6.6
+B15DCKT829 Hoang Trong Khanh INT1893 Co so du lieu 6.2
+TIN CHI TICH LUY:
+B15DCCN982 Le Thanh An 23
+B15DCKT829 Hoang Trong Khanh 22
+B15DCCN483 Do Thi Thang 18
+B15DCKT173 Ngo Duc Linh 18
+B15DCAT203 Do Thi Linh 15
+B15DCCN996 Vu Van Vien 15
+B15DCAT093 Vu Ngoc Tung 14
+B15DCAT519 Do Duc Thang 13
+B15DCKT228 Tran Trong Khanh 9
+B15DCKT750 Tran Trong Vien 5
+B15DCKT039 Le Trong Linh 1
+B15DCKT437 Pham Duc Vien 0
+BANG DIEM lop D15CQCN01-B:
+B15DCAT377 Hoang Van Tung INT1302 Cau truc du lieu 8.7
+B15DCAT398 Le Ngoc Thang INT1302 Cau truc du lieu 9.6
+B15DCAT900 Le Thanh An INT1302 Cau truc du lieu 6
+B15DCCN584 Vu Thanh Thang INT1302 Cau truc du lieu 5.4
+B15DCKT419 Ngo Thi Binh INT1302 Cau truc du lieu 1.6
+B15DCKT489 Ngo Duc Ha INT1302 Cau truc du lieu 5
+B15DCKT549 Le Van Son INT1302 Cau truc du lieu 9.7
+B15DCKT598 Ngo Duc Ha INT1302 Cau truc du lieu 5.1
+B15DCKT599 Do Thi Vien INT1302 Cau truc du lieu 3.1
+B15DCAT377 Hoang Van Tung INT1314 Ky nang tao lap Van ban 1
+B15DCAT398 Le Ngoc Thang INT1314 Ky nang tao lap Van ban 6.9
+B15DCAT900 Le Thanh An INT1314 Ky nang tao lap Van ban 8.9
+B15DCCN584 Vu Thanh Thang INT1314 Ky nang tao lap Van ban 8.3
+B15DCKT489 Ngo Duc Ha INT1314 Ky nang tao lap Van ban 4
+B15DCKT588 Hoang Minh Khanh INT1314 Ky nang tao lap Van ban 8
+B15DCKT598 Ngo Duc Ha INT1314 Ky nang tao lap Van ban 4.1
+B15DCKT599 Do Thi Vien INT1314 Ky nang tao lap Van ban 6.4
+B15DCAT377 Hoang Van Tung INT1381 Mang may tinh 9.6
+B15DCAT398 Le Ngoc Thang INT1381 Mang may tinh 6.8
+B15DCCN584 Vu Thanh Thang INT1381 Mang may tinh 4.6
+B15DCKT419 Ngo Thi Binh INT1381 Mang may tinh 8.2
+B15DCKT489 Ngo Duc Ha INT1381 Mang may tinh 7.5
+B15DCKT549 Le Van Son INT1381 Mang may tinh 8.3
+B15DCKT588 Hoang Minh Khanh INT1381 Mang may tinh 7.6
+B15DCAT377 Hoang Van Tung INT1404 Lap trinh huong doi tuong 8
+B15DCAT398 Le Ngoc Thang INT1404 Lap trinh huong doi tuong 9.6
+B15DCAT900 Le Thanh An INT1404 Lap trinh huong doi tuong 8.4
+B15DCCN584 Vu Thanh Thang INT1404 Lap trinh huong doi tuong 4.1
+B15DCKT489 Ngo Duc Ha INT1404 Lap trinh huong doi tuong 7.1
+B15DCKT549 Le Van Son INT1404 Lap trinh huong doi tuong 6.2
+B15DCKT588 Hoang Minh Khanh INT1404 Lap trinh huong doi tuong 7.7
+B15DCKT598 Ngo Duc Ha INT1404 Lap trinh huong doi tuong 8.1
+B15DCKT599 Do Thi Vien INT1404 Lap trinh huong doi tuong 6.1
+B15DCAT377 Hoang Van Tung INT1589 Giai tich 1 5.3
+B15DCAT398 Le Ngoc Thang INT1589 Giai tich 1 2.2
+B15DCAT900 Le Thanh An INT1589 Giai tich 1 6.7
+B15DCCN584 Vu Thanh Thang INT1589 Giai tich 1 3
+B15DCKT419 Ngo Thi Binh INT1589 Giai tich 1 3.1
+B15DCKT489 Ngo Duc Ha INT1589 Giai tich 1 0.7
+B15DCKT549 Le Van Son INT1589 Giai tich 1 8.2
+B15DCKT588 Hoang Minh Khanh INT1589 Giai tich 1 3.9
+B15DCKT598 Ngo Duc Ha INT1589 Giai tich 1 7.4
+B15DCKT599 Do Thi Vien INT1589 Giai tich 1 4.7
+B15DCAT398 Le Ngoc Thang INT1893 Co so du lieu 9.7
+B15DCKT419 Ngo Thi Binh INT1893 Co so du lieu 4.2
+B15DCKT489 Ngo Duc Ha INT1893 Co so du lieu 3.8
+B15DCKT588 Hoang Minh Khanh INT1893 Co so du lieu 6.4
+B15DCKT598 Ngo Duc Ha INT1893 Co so du lieu 5.6
+TIN CHI TICH LUY:
+B15DCAT398 Le Ngoc Thang 20
+B15DCKT588 Hoang Minh Khanh 17
+B15DCKT598 Ngo Duc Ha 17
+B15DCCN584 Vu Thanh Thang 15
+B15DCKT489 Ngo Duc Ha 15
+B15DCAT377 Hoang Van Tung 13
+B15DCKT549 Le Van Son 13
+B15DCAT900 Le Thanh An 12
+B15DCKT419 Ngo Thi Binh 11
+B15DCKT599 Do Thi Vien 9
